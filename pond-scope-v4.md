@@ -83,3 +83,10 @@ Update Nov 10: Path B worked for Phase 1 + Phase 2 + Phase 3 start. Phase 5 will
 
 ## What's ahead - See pond-planner-v3.md for full timeline
 Phase 2 DONE 13:42 -> Phase 3 IN PROGRESS, PROVEN, loop to ~20:05 -> Phase 4 Nov 11-12 -> Phase 5 Nov 13-14 -> Phase 7 Nov 15+
+
+## 12. Resume rule - 2026-11-10 15:00 UTC - NEVER DRIFT
+- These two files are truth: pond-planner-v3.md + pond-scope-v4.md
+- If AI memory is flashed, AI must read these two files first, then verify, then act. Do not guess from memory.
+- Daily update: after every day's work, update planner + scope with proved / broke / next, then local commit. Never skip the update.
+- Fact-check rule: every claim in planner/scope must match verify + proof output. If it doesn't match, the file is wrong, not the chain.
+- This is how we stay fact-checked, build moves, truthful status, always on pattern.

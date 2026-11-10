@@ -60,3 +60,4 @@ If loop dies: do NOT restart by hand alone, check pond-auto.log, tell what died,
 Roommate note: Roommate affects focus/noise, not POND interval. Interval stays 600s.
 POND vision: Chain proves time has passed. Raw time, chained, human + AI can verify time was consumed and retrace it. Not Google wall time, not any fakeable clock.
 Health check while waiting: python3 ~/pond/pond-health.py every hour, must show Loop ALIVE + ALL PASS until ~20:05.
+# Resume rule: If AI memory flashed, read pond-scope-v4.md + this file first, then verify, then act. Daily update planner + scope, then commit. No drift.

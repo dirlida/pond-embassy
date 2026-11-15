@@ -18,7 +18,11 @@ jobs:
           flutter-version: '3.27.1'
           channel: 'stable'
           cache: true
-      - run: flutter doctor -v
+      - name: Generate android folder
+        run: |
+          flutter create --platforms=android --project-name pond --org com.pond.embassy /tmp/template
+          cp -r /tmp/template/android ./android
+          ls -R android | head -n 40
         working-directory: flutter_app
       - run: flutter pub get
         working-directory: flutter_app

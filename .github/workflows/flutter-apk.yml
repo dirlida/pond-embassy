@@ -1,0 +1,23 @@
+name: Build Pond APK
+on:
+  push:
+    paths:
+      - 'flutter_app/**'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: 'stable'
+      - run: flutter pub get
+        working-directory: flutter_app
+      - run: flutter build apk --release
+        working-directory: flutter_app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pond-apk
+          path: flutter_app/build/app/outputs/flutter-apk/app-release.apk

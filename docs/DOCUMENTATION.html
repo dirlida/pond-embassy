@@ -8,4 +8,15 @@
 <section id="terms"><h2>Terms</h2><p>POND provides verifiable proof that work existed on a specific date. Fingerprints only. See full Terms in the Embassy footer.</p></section>
 <section id="privacy"><h2>Privacy</h2><p>Content stays on your device. Only fingerprints are shared. No account is required for Verify. See full Privacy in the Embassy footer.</p></section>
 <section id="live"><h2>What is Live</h2><p>The Embassy facade updates from <code>core/live.json</code>. Next milestone: 10000.</p></section>
-</main><footer>POND Embassy • Proof, not promises. • <a href="#terms">Terms</a> • <a href="#privacy">Privacy</a> • <a href="../index.html">Back to Embassy</a></footer></body></html>
+</main><footer>POND Embassy • Proof, not promises. • <a href="#terms">Terms</a> • <a href="#privacy">Privacy</a> • <a href="../index.html">Back to Embassy</a></footer>
+<section id="stamp">
+<h2>How a Stamp Works</h2>
+<p><b>1. Create</b> - In your browser, your text or files are hashed locally with SHA-256. Only the fingerprint leaves your device. Nothing is uploaded.</p>
+<p><b>2. Record</b> - You submit only the fingerprint to the chain queue. Chain recording requires a GitHub account to prevent spam. Creating a fingerprint does not.</p>
+<p><b>3. Seal</b> - The Pond sealer adds your fingerprint to the chain, updates the HEAD, and publishes the new chain. Pending is not recorded. Sealed is recorded.</p>
+<p><b>4. Stamp</b> - You download a Stamp file: fingerprint + type + manifest + sealed time + chain HEAD. That file is your stamp.</p>
+<p><b>5. Verify</b> - Anyone can re-hash your original text or files and compare to the fingerprint, and check the fingerprint in the chain. No account needed to verify.</p>
+<p><b>Files and Attachments:</b> Each file has its own fingerprint. Many files become one bundle fingerprint: SHA-256 of sorted leaf fingerprints. If one file changes, its leaf changes, bundle changes.</p>
+<p><b>What we do not store:</b> We do not store your content. We store only fingerprints. Keep your original file. A fingerprint cannot recreate content.</p>
+</section>
+</body></html>

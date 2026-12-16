@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>POND — Embassy | Proof, not promises.</title>
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0B1F33;color:#fff}.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.badge{border:1px solid #2dd4bf;padding:6px 10px;border-radius:999px;font-size:12px;letter-spacing:.08em}h1{font-size:42px;line-height:1.05;margin:22px 0 8px}h1 span{color:#2dd4bf}p.lead{color:#cbd5e1;font-size:18px;line-height:1.6;max-width:720px}.live{background:#fff;color:#0B1F33;border-radius:16px;padding:16px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}.live b{font-size:28px}.live small{color:#475569}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:32px}}.card{background:#fff;color:#0B1F33;border-radius:16px;padding:18px}.card h2{margin:0 0 8px;font-size:22px}.card p{color:#334155;line-height:1.6;margin:0 0 14px}.btn{display:block;text-align:center;padding:14px;border-radius:12px;font-weight:800;text-decoration:none;font-size:16px}.btn-teal{background:#0d9488;color:#fff}.btn-dark{background:#0B1F33;color:#fff}.btn-ghost{border:2px solid #0B1F33;color:#0B1F33}.steps{background:#122A3F;border:1px solid #1e3a52;border-radius:16px;padding:18px;margin-top:16px}.steps ol{margin:8px 0 0 18px;line-height:1.8;color:#e2e8f0}.proof{background:#fff;color:#0B1F33;border-radius:16px;padding:18px;margin-top:16px}.proof input,.proof textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}.proof textarea{min-height:90px}.mono{font-family:ui-monospace,Menlo,monospace;word-break:break-all;background:#f1f5f9;padding:12px;border-radius:10px}.small{color:#94a3b8;font-size:13px;line-height:1.6}.footer{margin-top:20px;color:#94a3b8;font-size:13px;line-height:1.7}a{color:#2dd4bf}</style></head>
-<body><div class="wrap">
+<body>
+<div id="liveStatus" style="text-align:center;padding:8px 12px;background:#f1f5f9;color:#334155;font-size:13px">Checking chain status...</div><div class="wrap">
 <div class="top"><div><b>POND</b> — EMBASSY</div><div class="badge">PROOF • ALLIANCE • VERIFY</div></div>
 <h1>Proof, not promises.<br><span>Verify any work in seconds.</span></h1>
 <p class="lead">POND provides verifiable proof that work existed on a specific date, without requiring trust in a central authority. Anyone can recompute the fingerprint and compare it to the public chain.</p>
@@ -189,4 +190,33 @@ function downloadProof(){
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pond-stamp-'+lastHash.slice(0,12)+'.json';a.click();
 }
+
+document.getElementById('shareLink')?.addEventListener('click', ()=>{
+  if(typeof lastHash === 'undefined' || !lastHash){ alert('Create a fingerprint first.'); return; }
+  const url = location.origin + location.pathname + '?verify=' + lastHash;
+  if(navigator.clipboard){ navigator.clipboard.writeText(url).then(()=>{
+    const btn=document.getElementById('shareLink');
+    btn.textContent='Link Copied';
+    setTimeout(()=>{btn.textContent='Copy Share Link';},2000);
+  }); }
+  else { prompt('Copy share link:', url); }
+});
+
+// STEP 4: Live status from chain - read-only
+(async ()=>{
+  try{
+    const r = await fetch('https://raw.githubusercontent.com/dirlida/pond-embassy/main/core/live.json');
+    const live = await r.json();
+    const el = document.getElementById('liveStatus');
+    if(el){
+      const ts = live.TS || live.LAST_SEAL || '';
+      const count = live.COUNT || live.LIVE || '';
+      const pending = live.PENDING_COUNT || 0;
+      el.textContent = `Chain: ${count} sealed - Last seal ${ts} - Pending ${pending}`;
+    }
+  }catch(e){
+    const el = document.getElementById('liveStatus');
+    if(el) el.textContent = 'Chain: Status unavailable - Create and Verify still work locally.';
+  }
+})();
 </script></body></html>

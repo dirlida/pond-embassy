@@ -22,3 +22,5 @@ state/docs/pond.kernel.bin
 state/health
 state/publish.json
 state/migration.json
+sync.sh
+fix-docs.py

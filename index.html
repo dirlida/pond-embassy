@@ -102,8 +102,6 @@ async function makeHash(){
   document.getElementById('bundleList').innerHTML='';
   document.getElementById('out').style.display='block';
 }
-);
-
 document.getElementById('anchorBtn')?.addEventListener('click', async ()=>{
   const fp = (typeof lastHash !== 'undefined' ? lastHash : '') || '';
   if(!fp){ alert('Create a fingerprint first.'); return; }

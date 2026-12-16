@@ -30,9 +30,17 @@ def run():
         chain = json.loads(CHAIN.read_text())
         lst = chain if isinstance(chain, list) else chain.get("chain", []) if isinstance(chain, dict) else chain.get("entries", [])
         for b in lst:
-            for s in b.get("stamps", []) if isinstance(b, dict) else []:
-                chain_fps.add(s)
-            if isinstance(b, dict) and b.get("fingerprint"):
+            if not isinstance(b, dict):
+                continue
+            for s in b.get("stamps", []):
+                if isinstance(s, str):
+                    chain_fps.add(s)
+                elif isinstance(s, dict):
+                    if s.get("fingerprint"):
+                        chain_fps.add(s["fingerprint"])
+                    elif s.get("hash"):
+                        chain_fps.add(s["hash"])
+            if b.get("fingerprint"):
                 chain_fps.add(b["fingerprint"])
     except Exception as e:
         print(f"Chain read fail {e}")

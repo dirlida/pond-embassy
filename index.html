@@ -20,22 +20,22 @@
 async function sha256Hex(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 let lastHash='',lastText='';
 async function makeHash(){const v=document.getElementById('input').value.trim();if(!v){alert('Paste text or a fingerprint first');return;}if(/^[a-f0-9]{64}$/i.test(v)){lastHash=v.toLowerCase();lastText='';document.getElementById('hashOut').textContent='VERIFYING FINGERPRINT: '+lastHash;document.getElementById('metaOut').textContent='This is a fingerprint to verify. Paste the original text to recompute it. If the recomputed fingerprint matches, the proof is valid.';}else{lastText=v;lastHash=await sha256Hex(v);document.getElementById('hashOut').textContent='SHA-256: '+lastHash;document.getElementById('metaOut').textContent='Timestamp: '+new Date().toISOString()+' • Text length: '+v.length+' characters • Content stayed on your device. Only the fingerprint is shared.';}
-const url=location.origin+location.pathname+'?verify='+lastHash;const a=document.getElementById('shareLink');a.href=url;a.textContent='Share Link: '+url;
-const issue='https://github.com/dirlida/pond-embassy/issues/new?title='+encodeURIComponent('Recording Request — '+lastHash.slice(0,8))+'&body='+encodeURIComponent('POND Recording Request\n\nFingerprint: '+lastHash+'\nTimestamp: '+new Date().toISOString()+'\n\nI confirm this fingerprint only is submitted. No content is included.');document.getElementById('anchorBtn').href=issue;document.getElementById('out').style.display='block';}
+/* old share href removed - share is now a button */
+const issue='https://github.com/dirlida/pond-embassy/issues/new?title='+encodeURIComponent('Recording Request — '+lastHash.slice(0,8))+'&body='+encodeURIComponent('POND Recording Request\n\nFingerprint: '+lastHash+'\nTimestamp: '+new Date().toISOString()+'\n\nI confirm this fingerprint only is submitted. No content is included.');document.getElementById('out').style.display='block';}
 function downloadProof(){if(!lastHash){alert('Create a fingerprint first');return;}const data={pond:'v15',fingerprint:lastHash,timestamp:new Date().toISOString(),note:'Verify: SHA-256(text) == fingerprint. Content not stored.'};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pond-proof-'+lastHash.slice(0,8)+'.json';a.click();}
 fetch('core/live.json').then(r=>r.json()).then(d=>{document.getElementById('seal').textContent='Seal #'+d.LIVE;document.getElementById('head').textContent='Head '+String(d.HEAD).slice(0,8)+'… • Updated '+d.TS;}).catch(()=>{});
 window.addEventListener('load',()=>{const h=new URLSearchParams(location.search).get('verify');if(h){document.getElementById('input').value=h;makeHash();}});
 
 // FIXED: Share + Record work on buttons, not links
 document.getElementById('shareLink')?.addEventListener('click', ()=>{
-  const fp = (document.getElementById('fingerprint')?.textContent || '').trim() || (window.lastFingerprint||'');
+  const fp = (typeof lastHash !== 'undefined' ? lastHash : '') || '';
   if(!fp){ alert('Create a fingerprint first.'); return; }
   const url = location.origin + location.pathname + '#verify/' + fp;
-  if(navigator.clipboard){ navigator.clipboard.writeText(url).then(()=>{ alert('Share link copied.'); }).catch(()=>{ prompt('Copy share link:', url); }); }
+  if(navigator.clipboard){ navigator.clipboard.writeText(url).then(()=>{ const btn=document.getElementById('shareLink'); if(btn){btn.textContent='Link Copied ✓'; setTimeout(()=>{btn.textContent='Copy Share Link - Stays on page';},2000);}  }).catch(()=>{ prompt('Copy share link:', url); }); }
   else { prompt('Copy share link:', url); }
 });
 document.getElementById('anchorBtn')?.addEventListener('click', ()=>{
-  const fp = (document.getElementById('fingerprint')?.textContent || '').trim() || (window.lastFingerprint||'');
+  const fp = (typeof lastHash !== 'undefined' ? lastHash : '') || '';
   if(!fp){ alert('Create a fingerprint first.'); return; }
   const ts = new Date().toISOString();
   const body = encodeURIComponent('POND Recording Request\n\nFingerprint: '+fp+'\nTimestamp: '+ts+'\n\nI confirm this fingerprint only is submitted. No content is included.');

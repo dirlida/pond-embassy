@@ -6,7 +6,7 @@ BASE = pathlib.Path(__file__).resolve().parent
 PENDING = BASE / "pending.json"
 CHAIN = BASE / "chain.json"
 def fetch_issues():
-    url = "https://api.github.com/repos/dirlida/pond-embassy/issues?state=open&labels=recording-request&per_page=20"
+    url = "https://api.github.com/repos/dirlida/pond-embassy/issues?state=open&per_page=20"
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "pond-poller"})
         with urllib.request.urlopen(req, timeout=15) as r:
@@ -47,6 +47,9 @@ def run():
     issues = fetch_issues()
     added = 0
     for iss in issues:
+        _bt = ((iss.get("body") or "") + " " + (iss.get("title") or "")).lower()
+        if "pond recording request" not in _bt and "recording request" not in _bt:
+            continue
         body = (iss.get("body") or "") + "\n" + (iss.get("title") or "")
         fp_m = re.search(r"([a-f0-9]{64})", body.lower())
         if not fp_m:

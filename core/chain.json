@@ -89426,5 +89426,25 @@
     "hash": "77eba0ebd2e3c8302e456cd0b825727cac347384f02716609213a75960a8940b",
     "HEAD": "77eba0ebd2e3c8302e456cd0b825727cac347384f02716609213a75960a8940b",
     "INTERVAL": 600
+  },
+  {
+    "n": 8658,
+    "v": 15,
+    "ts": "2026-12-16T18:00:58+00:00",
+    "wall_ts": 1797444053,
+    "mono_sec": 470995.002,
+    "boot_id": "de6d353d-6af8-4e8f-8909-55913a1f8423",
+    "temp": 36.0,
+    "temp_source": "BATTERY",
+    "air_temp": 18.6,
+    "drift": 0.05,
+    "stamps": [],
+    "opens": "2026-12-16T17:50:47Z",
+    "closes": "2026-12-16T18:00:53Z",
+    "prev": "77eba0ebd2e3c8302e456cd0b825727cac347384f02716609213a75960a8940b",
+    "packet": "pond-kernel-32k|v15|n=8658|wall=1797444053|mono=470995.002|boot=de6d353d-6af8-4e8f-8909-55913a1f8423|temp=36.0|drift=0.05|prev=77eba0ebd2e3c8302e456cd0b825727cac347384f02716609213a75960a8940b|opens=2026-12-16T17:50:47Z|closes=2026-12-16T18:00:53Z|stamps=[]",
+    "hash": "979c06fb8c5b44173f5bee72c2b0cbd7034049dfc197e7ceab1e08761429f677",
+    "HEAD": "979c06fb8c5b44173f5bee72c2b0cbd7034049dfc197e7ceab1e08761429f677",
+    "INTERVAL": 600
   }
 ]

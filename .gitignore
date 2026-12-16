@@ -13,3 +13,9 @@ flutter_app/
 __pycache__/
 .pond-lock/
 pond_office.db
+# LOCKED - Never push back to GitHub
+state/docs/v8_loader.c
+state/docs/v9_pe.c
+state/docs/pond.kernel.bin
+.env.example
+.env

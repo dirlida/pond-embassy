@@ -1,3 +1,4 @@
+# POND Embassy v15 - Linguist recount 2026-12-16 - No logic change, seal still SHA256 chain
 import json, hashlib, time, pathlib, subprocess, os, glob
 CORE = pathlib.Path(__file__).parent
 CHAIN = CORE / "chain.json"

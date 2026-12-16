@@ -102,14 +102,33 @@ async function makeHash(){
   document.getElementById('out').style.display='block';
 }
 );
-document.getElementById('anchorBtn')?.addEventListener('click', ()=>{
+
+document.getElementById('anchorBtn')?.addEventListener('click', async ()=>{
   const fp = (typeof lastHash !== 'undefined' ? lastHash : '') || '';
   if(!fp){ alert('Create a fingerprint first.'); return; }
+  const btn = document.getElementById('anchorBtn');
+  btn.textContent = 'Finding Proof...';
+  const nonce = await findPow(fp);
+  btn.textContent = 'Record in Chain';
   const ts = new Date().toISOString();
-  const body = encodeURIComponent('POND Recording Request\n\nFingerprint: '+fp+'\nTimestamp: '+ts+'\n\nI confirm this fingerprint only is submitted. No content is included.');
-  const title = encodeURIComponent('Recording Request: '+fp.slice(0,12));
-  window.open('https://github.com/dirlida/pond-embassy/issues/new?title='+title+'&body='+body, '_blank', 'noopener');
+  const type = window.lastType || 'text';
+  const manifest = window.lastManifest || [];
+  const manifestText = manifest.map(x=>`${x.name}, ${x.size}, ${x.fingerprint}`).join('\n');
+  const text = `POND Recording Request\n\nFingerprint: ${fp}\nType: ${type}\nCreated: ${ts}\nProof of Work Nonce: ${nonce}\nManifest:\n${manifestText}\n\nFingerprint submitted for recording. No content included.`;
+  let box = document.getElementById('recordBox');
+  box.style.display='block';
+  box.innerHTML = `<b>Recording Request Ready</b><p style="font-size:13px;color:#475569">Type: ${type} - Created: ${ts}<br>Proof of Work: ${nonce}</p><pre style="white-space:pre-wrap;word-break:break-all;background:#fff;padding:10px;border-radius:8px;font-size:12px"></pre><div style="display:flex;gap:10px;flex-wrap:wrap"><button id="copyRecordBtn" type="button" style="flex:1;padding:12px;border-radius:10px;background:#0B1F33;color:#fff;border:0;font-weight:700">Copy Recording Request</button><a id="openGithubBtn" target="_blank" rel="noopener" href="#" style="flex:1;padding:12px;border-radius:10px;background:#fff;color:#0B1F33;border:1px solid #cbd5e1;font-weight:700;text-align:center;text-decoration:none">Open GitHub</a></div><p style="font-size:12px;color:#64748b;margin-top:8px">Chain recording requires a GitHub account to prevent spam. Creating a fingerprint does not.</p>`;
+  box.querySelector('pre').textContent = text;
+  document.getElementById('copyRecordBtn').onclick = ()=>{
+    if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=>{ alert('Recording request copied.'); }); }
+    else { prompt('Copy recording request:', text); }
+  };
+  // GitHub Issue with template fields - body must contain fingerprint + nonce for validator
+  const body = encodeURIComponent(text);
+  const title = encodeURIComponent('Recording Request: ' + fp.slice(0,12));
+  document.getElementById('openGithubBtn').href = 'https://github.com/dirlida/pond-embassy/issues/new?title='+title+'&body='+body+'&labels=recording-request';
 });
+
 
 // STEP 3: Tabs + Files + Bundle + PoW
 let currentFiles = [];

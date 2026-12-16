@@ -12,7 +12,46 @@
 <div class="card"><h2>Create a Personal Lane</h2><p><b>For ongoing work.</b> Create a personal verified record. Your record is linked in the Embassy, not merged into the core chain.</p><a target="_blank" rel="noopener" class="btn btn-dark" href="docs/DOCUMENTATION.html#lanes">Create a Lane</a><p style="margin-top:10px;font-size:13px;color:#64748b">For users with GitHub • Your record • Linked in Embassy</p></div>
 </div>
 <div class="steps"><b>How it works</b><ol><li><b>Paste:</b> Paste text or a fingerprint in the verification panel below.</li><li><b>Fingerprint:</b> A SHA-256 fingerprint is created on your device. Content stays on your device.</li><li><b>Share:</b> Share the proof file or link. Anyone can open the link and verify.</li><li><b>Verify:</b> Anyone can recompute the fingerprint and compare. Verification does not require trust.</li></ol></div>
-<div class="proof" id="verify"><h2 style="margin:0 0 8px">Verify / Seal in Browser</h2><p style="color:#475569;line-height:1.6;margin:0 0 12px">Paste text to create a fingerprint. Paste a fingerprint to verify it. Nothing is uploaded.</p><label><b>Paste text, or paste a fingerprint to verify</b></label><textarea id="input" placeholder="Paste your text, idea, draft, or a fingerprint like a3f9...c21d"></textarea><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button onclick="makeHash()" style="flex:1;padding:14px;border-radius:12px;background:#0d9488;color:#fff;border:0;font-weight:800">Create Fingerprint</button><button onclick="downloadProof()" style="flex:1;padding:14px;border-radius:12px;background:#0B1F33;color:#fff;border:0;font-weight:800">Download Proof</button></div><div id="out" style="margin-top:14px;display:none"><div class="mono" id="hashOut"></div><p style="color:#334155;line-height:1.6" id="metaOut"></p><button id="shareLink" type="button" class="btn btn-ghost">Copy Share Link</button><p style="font-size:13px;color:#64748b;line-height:1.6;margin-top:10px">Share this link. Anyone can open it and verify. To request recording in the public chain, send only the fingerprint via the link below.</p><button type="button" class="btn btn-teal" id="anchorBtn">Record on GitHub</button></div><p class="small" style="margin-top:12px">Your content stays on your device. Only the fingerprint is shared. See <a target="_blank" rel="noopener" href="docs/DOCUMENTATION.html#privacy" style="color:#0d9488">Privacy</a> and <a target="_blank" rel="noopener" href="docs/DOCUMENTATION.html#terms" style="color:#0d9488">Terms</a>.</p></div>
+
+<div class="proof" id="verify">
+<h2 style="margin:0 0 8px">Create Fingerprint</h2>
+<p style="color:#475569;line-height:1.6;margin:0 0 12px">Your content stays on your device. Only the fingerprint is shared.</p>
+<div style="display:flex;gap:8px;margin-bottom:12px">
+<button type="button" id="tab-text" style="flex:1;padding:12px;border-radius:10px;background:#0d9488;color:#fff;border:0;font-weight:700">Text</button>
+<button type="button" id="tab-files" style="flex:1;padding:12px;border-radius:10px;background:#e2e8f0;color:#0B1F33;border:0;font-weight:700">Files</button>
+<button type="button" id="tab-verify" style="flex:1;padding:12px;border-radius:10px;background:#e2e8f0;color:#0B1F33;border:0;font-weight:700">Verify</button>
+</div>
+<div id="panel-text">
+<label><b>Paste text</b></label>
+<textarea id="input" placeholder="Paste your text, idea, draft, or a fingerprint like a3f9...c21d" style="width:100%;min-height:120px"></textarea>
+</div>
+<div id="panel-files" style="display:none">
+<label><b>Choose files</b></label>
+<input type="file" id="fileInput" multiple style="width:100%;padding:10px;border:1px solid #e2e8f0;border-radius:10px">
+<p style="font-size:13px;color:#64748b">Choose one file or many. Each file is hashed locally. Many files become one bundle fingerprint.</p>
+<div id="fileList" style="font-size:13px;color:#334155"></div>
+</div>
+<div id="panel-verify" style="display:none">
+<label><b>Paste fingerprint to check status</b></label>
+<input id="verifyInput" placeholder="Paste 64-char fingerprint" style="width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:10px">
+<button type="button" id="checkStatusBtn" style="margin-top:10px;width:100%;padding:12px;border-radius:10px;background:#0B1F33;color:#fff;border:0;font-weight:700">Check Status</button>
+<div id="statusOut" style="margin-top:10px;font-size:14px"></div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+<button onclick="makeHash()" style="flex:1;padding:14px;border-radius:12px;background:#0d9488;color:#fff;border:0;font-weight:800">Create Fingerprint</button>
+<button onclick="downloadProof()" style="flex:1;padding:14px;border-radius:12px;background:#0B1F33;color:#fff;border:0;font-weight:800">Download Stamp</button>
+</div>
+<div id="out" style="margin-top:14px;display:none">
+<div class="mono" id="hashOut" style="word-break:break-all"></div>
+<p style="color:#334155;line-height:1.6" id="metaOut"></p>
+<div id="bundleList" style="font-size:13px;color:#334155"></div>
+<button id="shareLink" type="button" class="btn btn-ghost" style="width:100%;margin-top:10px">Copy Share Link</button>
+<button type="button" class="btn btn-teal" id="anchorBtn" style="width:100%;margin-top:10px">Record in Chain</button>
+<div id="recordBox" style="display:none;margin-top:14px;padding:14px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc"></div>
+</div>
+<p class="small" style="margin-top:12px">Your content stays on your device. Only the fingerprint is shared. See <a target="_blank" rel="noopener" href="docs/DOCUMENTATION.html#privacy" style="color:#0d9488">Privacy</a> and <a target="_blank" rel="noopener" href="docs/DOCUMENTATION.html#terms" style="color:#0d9488">Terms</a>.</p>
+</div>
+
 <div class="grid"><div class="card"><h2>Verified Lanes</h2><p>Ongoing verified records. Linked, not merged.</p><a target="_blank" rel="noopener" class="btn btn-ghost" href="docs/DOCUMENTATION.html#lanes">View Lanes</a></div><div class="card"><h2>Guest Proofs</h2><p>One-time proofs. Fingerprint, content never stored.</p><a target="_blank" rel="noopener" class="btn btn-ghost" href="docs/DOCUMENTATION.html#guest">View Guest Proofs</a></div><div class="card"><h2>Public Chain</h2><p>Full verified history. Independently verifiable.</p><a target="_blank" rel="noopener" class="btn btn-ghost" href="docs/DOCUMENTATION.html#chain">View Chain</a></div><div class="card"><h2>Verify in Python</h2><p>For developers: <code>python docs/DOCUMENTATION.html#verify</code></p><a target="_blank" rel="noopener" class="btn btn-ghost" href="docs/DOCUMENTATION.html#verify">View Verifier</a></div></div>
 <div class="footer">POND Embassy • Proof, not promises. • <a target="_blank" rel="noopener" href="docs/DOCUMENTATION.html#terms">Terms</a> • <a target="_blank" rel="noopener" href="docs/DOCUMENTATION.html#privacy">Privacy</a> • <a target="_blank" rel="noopener" href="docs/DOCUMENTATION.html#live">What is live</a></div>
 </div>
@@ -41,5 +80,58 @@ document.getElementById('anchorBtn')?.addEventListener('click', ()=>{
   const body = encodeURIComponent('POND Recording Request\n\nFingerprint: '+fp+'\nTimestamp: '+ts+'\n\nI confirm this fingerprint only is submitted. No content is included.');
   const title = encodeURIComponent('Recording Request: '+fp.slice(0,12));
   window.open('https://github.com/dirlida/pond-embassy/issues/new?title='+title+'&body='+body, '_blank', 'noopener');
+});
+
+// STEP 3: Tabs + Files + Bundle + PoW
+let currentFiles = [];
+document.getElementById('tab-text')?.addEventListener('click', ()=>{
+  document.getElementById('panel-text').style.display='block';
+  document.getElementById('panel-files').style.display='none';
+  document.getElementById('panel-verify').style.display='none';
+});
+document.getElementById('tab-files')?.addEventListener('click', ()=>{
+  document.getElementById('panel-text').style.display='none';
+  document.getElementById('panel-files').style.display='block';
+  document.getElementById('panel-verify').style.display='none';
+});
+document.getElementById('tab-verify')?.addEventListener('click', ()=>{
+  document.getElementById('panel-text').style.display='none';
+  document.getElementById('panel-files').style.display='none';
+  document.getElementById('panel-verify').style.display='block';
+});
+async function hashFile(file){
+  const buf = await file.arrayBuffer();
+  const h = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+document.getElementById('fileInput')?.addEventListener('change', async (e)=>{
+  currentFiles = Array.from(e.target.files);
+  const list = document.getElementById('fileList');
+  list.innerHTML = currentFiles.map(f=>`${f.name} - ${f.size} bytes`).join('<br>');
+});
+async function findPow(fp){
+  let nonce = 0;
+  while(true){
+    const data = new TextEncoder().encode(fp + nonce);
+    const h = await crypto.subtle.digest('SHA-256', data);
+    const hex = Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(hex.startsWith('00')) return nonce;
+    nonce++;
+    if(nonce>500000) return nonce;
+  }
+}
+document.getElementById('checkStatusBtn')?.addEventListener('click', async ()=>{
+  const fp = document.getElementById('verifyInput').value.trim().toLowerCase();
+  const out = document.getElementById('statusOut');
+  if(!/^[a-f0-9]{64}$/.test(fp)){ out.textContent='Enter a valid 64-char fingerprint.'; return; }
+  out.textContent='Checking chain...';
+  try{
+    const res = await fetch('https://raw.githubusercontent.com/dirlida/pond-embassy/main/core/chain.json');
+    const chain = await res.json();
+    const lst = chain.chain || chain;
+    const found = lst.find(x=>x.fingerprint===fp);
+    if(found){ out.innerHTML = `Recorded in Chain - Sealed ${found.ts}`; }
+    else { out.textContent='Not in chain yet - Pending or not recorded.'; }
+  }catch(e){ out.textContent='Chain unavailable - try again later.'; }
 });
 </script></body></html>

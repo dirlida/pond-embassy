@@ -89531,7 +89531,6 @@
   },
   {
     "n": 8663,
-<<<<<<< Updated upstream
     "hash": "60504c8e397c85d8f98d3058598c5f1c925e5fea901bf8884bcd4d220700f18e",
     "prev": "14e4d5e127830bd73d01e357a708209b896d597db0b73f96d23771f1614daa30",
     "ts": "2026-12-16T18:59:20Z",
@@ -89541,24 +89540,5 @@
     "temp": "CI",
     "opens": "2026-12-16T18:33:38Z",
     "closes": "2026-12-16T18:59:20Z"
-=======
-    "v": 15,
-    "ts": "2026-12-16T18:41:38+00:00",
-    "wall_ts": 1797446483,
-    "mono_sec": 473425.205,
-    "boot_id": "de6d353d-6af8-4e8f-8909-55913a1f8423",
-    "temp": 34.4,
-    "temp_source": "BATTERY",
-    "air_temp": 18.3,
-    "drift": 0.05,
-    "stamps": [],
-    "opens": "2026-12-16T18:33:38Z",
-    "closes": "2026-12-16T18:41:23Z",
-    "prev": "14e4d5e127830bd73d01e357a708209b896d597db0b73f96d23771f1614daa30",
-    "packet": "pond-kernel-32k|v15|n=8663|wall=1797446483|mono=473425.205|boot=de6d353d-6af8-4e8f-8909-55913a1f8423|temp=34.4|drift=0.05|prev=14e4d5e127830bd73d01e357a708209b896d597db0b73f96d23771f1614daa30|opens=2026-12-16T18:33:38Z|closes=2026-12-16T18:41:23Z|stamps=[]",
-    "hash": "03701240e57cc320a9aa32d8f883f73e2de0104714c41bcb9a1be75e7e38efb9",
-    "HEAD": "03701240e57cc320a9aa32d8f883f73e2de0104714c41bcb9a1be75e7e38efb9",
-    "INTERVAL": 600
->>>>>>> Stashed changes
   }
 ]

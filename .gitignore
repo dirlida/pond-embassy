@@ -19,3 +19,6 @@ state/docs/v9_pe.c
 state/docs/pond.kernel.bin
 .env.example
 .env
+state/health
+state/publish.json
+state/migration.json

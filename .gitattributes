@@ -1,0 +1,12 @@
+# POND Embassy - Languages: Python + HTML + JS + Shell + Markdown only
+# Archive all C / Dart / Assembly / Bin from Linguist, even if a file slips back
+*.c linguist-vendored
+*.h linguist-vendored
+*.s linguist-vendored
+*.S linguist-vendored
+*.ld linguist-vendored
+*.bin linguist-vendored
+*.dart linguist-vendored
+Makefile linguist-vendored
+*.apk linguist-vendored
+*.img linguist-vendored

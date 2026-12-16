@@ -1,17 +1,17 @@
 {
   "finance": {
-    "updated": "2026-12-16 13:18 UTC",
+    "updated": "2026-12-16 13:48 UTC",
     "items": [
       {
         "symbol": "BTC",
-        "price": "43,841",
-        "change": "-4.23%",
+        "price": "43,795",
+        "change": "-4.44%",
         "mood": "crashing"
       },
       {
         "symbol": "ETH",
-        "price": "1,371.00",
-        "change": "-2.13%",
+        "price": "1,366.32",
+        "change": "-2.21%",
         "mood": "sliding"
       },
       {
@@ -40,33 +40,33 @@
       },
       {
         "symbol": "GOLD",
-        "price": "3,667.80",
-        "change": "-1.88%",
+        "price": "3,647.00",
+        "change": "-2.44%",
         "mood": "sliding"
       },
       {
         "symbol": "WTI",
-        "price": "77.75",
-        "change": "+2.20%",
+        "price": "77.90",
+        "change": "+2.39%",
         "mood": "spiking"
       },
       {
         "symbol": "DXY",
-        "price": "106.31",
-        "change": "+0.56%",
+        "price": "106.34",
+        "change": "+0.58%",
         "mood": "climbing"
       },
       {
         "symbol": "VIX",
-        "price": "24.24",
-        "change": "-4.57%",
+        "price": "24.39",
+        "change": "-3.98%",
         "mood": "sliding"
       },
       {
         "symbol": "US 10Y",
-        "price": "4.84%",
-        "change": "-0.41%",
-        "mood": "flat"
+        "price": "4.87%",
+        "change": "+0.70%",
+        "mood": "climbing"
       }
     ],
     "headlines": [

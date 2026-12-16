@@ -63,6 +63,19 @@ def make_packet(n, wall_ts, mono, boot_id, temp, drift, prev, stamps, opens, clo
     return f"pond-kernel-32k|v15|n={n}|wall={wall_ts}|mono={mono:.3f}|boot={boot_id}|temp={temp}|drift={drift}|prev={prev}|opens={opens}|closes={closes}|stamps={stamps_str}"
 
 def seal():
+    import os
+    lock = pathlib.Path("core/seal.lock")
+    if lock.exists():
+        print("SEAL LOCKED - another sealer is running, skipping")
+        return None
+    lock.write_text(str(os.getpid()))
+    try:
+        return _seal_inner()
+    finally:
+        try: lock.unlink()
+        except: pass
+
+def _seal_inner():
     chain = load_chain()
     last = chain[-1]
     live = json.loads(LIVE.read_text())

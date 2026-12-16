@@ -20,6 +20,12 @@ while True:
             time.sleep(wait)
         first = False
     try:
+        # Poll GitHub Issues -> pending before seal - only Pond writes pending
+        try:
+            pr = subprocess.run([sys.executable, str(BASE / "poll_github.py")], capture_output=True, text=True, timeout=60)
+            print(f"[poll] {pr.stdout.strip()[:200]}", flush=True)
+        except Exception as e:
+            print(f"poll err {e}", flush=True)
         r = subprocess.run([sys.executable, str(BASE / "seal_v15.py")], capture_output=True, text=True, timeout=120)
         print(f"[{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}] {r.stdout.strip()[:200]} {r.stderr.strip()[:200]}", flush=True)
     except Exception as e:

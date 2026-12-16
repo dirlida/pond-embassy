@@ -1,0 +1,11 @@
+# STATUS - 2026-11-11 20:2x Marrakesh
+- Live chain: ~/pond/core/chain.json
+- Last verified: 3741 ALL PASS, temp 37.3C, mono ok
+- PID: 9599, running from core/
+- Boot: same boot all day, chain unbroken through Core Move
+- Root ~: docs pond proot storage tmp - neat
+- Root ~/pond/: INDEX.md + archive core infra legal library museum papers state world - neat
+- Today Mapped: World v2, Library language, Centrifuges, Core Move, Home Cleanup, INDEX + HOW-POND-WORKS
+- Today Moving: POND infra build, Hormuz
+- Today For Later: Cyber as 3rd Mapped, Core in C/Rust
+- Next: Build world/README + library/README (done), then decide next infra piece

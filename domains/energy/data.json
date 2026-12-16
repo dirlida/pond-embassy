@@ -1,0 +1,215 @@
+{
+  "name": "energy",
+  "title": "Energy",
+  "world": {
+    "summary": "World state for energy.",
+    "items": [
+      {
+        "text": "[PAPERS | energy] Fusion Plasma Stability \u2014 Importance 95, 10y+, accelerating. Still unsolved: Sustained net-positive >1hr",
+        "case_id": "energy-fusion-001",
+        "domain": "energy"
+      },
+      {
+        "text": "[PAPERS | energy] Grid at 100% Renewables \u2014 Importance 92, 5y, flat. Still unsolved: Real-time balancing without fossil backup",
+        "case_id": "energy-grid-001",
+        "domain": "energy"
+      },
+      {
+        "text": "[LIBRARY | energy] Lithium-ion Degradation \u2014 Importance 90, 3y, accelerating. Still unsolved: 1000 cycles <10% loss, no fire",
+        "case_id": "energy-battery-001",
+        "domain": "energy"
+      }
+    ]
+  },
+  "library": {
+    "summary": "Sources for energy.",
+    "sources": [],
+    "cases": [
+      {
+        "id": "energy-solar-001",
+        "domain": "energy",
+        "stage": "library",
+        "title": "Solar Degradation + Storage",
+        "question": "Panels work, but degradation + storage limits scale?",
+        "labs": [
+          "NREL",
+          "CATL"
+        ],
+        "status": "accelerating",
+        "importance": 88,
+        "difficulty": 70,
+        "proximity": "3y",
+        "momentum": "accelerating",
+        "still_unsolved": "Cheap long-duration storage",
+        "timeline": [
+          {
+            "date": "2026-11-14",
+            "event": "CATL new storage density",
+            "source": "CATL"
+          }
+        ],
+        "last_update": "2026-11-14"
+      },
+      {
+        "id": "energy-battery-001",
+        "domain": "energy",
+        "stage": "library",
+        "title": "Lithium-ion Degradation",
+        "question": "Capacity fade at scale?",
+        "labs": [
+          "CATL",
+          "Stanford"
+        ],
+        "status": "accelerating",
+        "importance": 90,
+        "difficulty": 75,
+        "proximity": "3y",
+        "momentum": "accelerating",
+        "still_unsolved": "1000 cycles <10% loss, no fire",
+        "timeline": [],
+        "last_update": "2026-11-14"
+      }
+    ]
+  },
+  "papers": {
+    "drafts": [],
+    "essays": [],
+    "cases": [
+      {
+        "id": "energy-fusion-001",
+        "domain": "energy",
+        "stage": "papers",
+        "title": "Fusion Plasma Stability",
+        "question": "Why does plasma destabilize before sustained net-positive?",
+        "labs": [
+          "MIT",
+          "ITER"
+        ],
+        "status": "studying",
+        "importance": 95,
+        "difficulty": 98,
+        "proximity": "10y+",
+        "momentum": "accelerating",
+        "still_unsolved": "Sustained net-positive >1hr",
+        "timeline": [
+          {
+            "date": "2026-11-14",
+            "event": "MIT new magnet improves confinement",
+            "source": "MIT News"
+          }
+        ],
+        "last_update": "2026-11-14"
+      },
+      {
+        "id": "energy-grid-001",
+        "domain": "energy",
+        "stage": "papers",
+        "title": "Grid at 100% Renewables",
+        "question": "Can grid run 100% renewables without blackouts?",
+        "labs": [
+          "NREL",
+          "ETH Zurich"
+        ],
+        "status": "studying",
+        "importance": 92,
+        "difficulty": 85,
+        "proximity": "5y",
+        "momentum": "flat",
+        "still_unsolved": "Real-time balancing without fossil backup",
+        "timeline": [],
+        "last_update": "2026-11-14"
+      }
+    ]
+  },
+  "state": "active",
+  "cases": [
+    {
+      "id": "energy-fusion-001",
+      "domain": "energy",
+      "stage": "papers",
+      "title": "Fusion Plasma Stability",
+      "question": "Why does plasma destabilize before sustained net-positive?",
+      "labs": [
+        "MIT",
+        "ITER"
+      ],
+      "status": "studying",
+      "importance": 95,
+      "difficulty": 98,
+      "proximity": "10y+",
+      "momentum": "accelerating",
+      "still_unsolved": "Sustained net-positive >1hr",
+      "timeline": [
+        {
+          "date": "2026-11-14",
+          "event": "MIT new magnet improves confinement",
+          "source": "MIT News"
+        }
+      ],
+      "last_update": "2026-11-14"
+    },
+    {
+      "id": "energy-solar-001",
+      "domain": "energy",
+      "stage": "library",
+      "title": "Solar Degradation + Storage",
+      "question": "Panels work, but degradation + storage limits scale?",
+      "labs": [
+        "NREL",
+        "CATL"
+      ],
+      "status": "accelerating",
+      "importance": 88,
+      "difficulty": 70,
+      "proximity": "3y",
+      "momentum": "accelerating",
+      "still_unsolved": "Cheap long-duration storage",
+      "timeline": [
+        {
+          "date": "2026-11-14",
+          "event": "CATL new storage density",
+          "source": "CATL"
+        }
+      ],
+      "last_update": "2026-11-14"
+    },
+    {
+      "id": "energy-battery-001",
+      "domain": "energy",
+      "stage": "library",
+      "title": "Lithium-ion Degradation",
+      "question": "Capacity fade at scale?",
+      "labs": [
+        "CATL",
+        "Stanford"
+      ],
+      "status": "accelerating",
+      "importance": 90,
+      "difficulty": 75,
+      "proximity": "3y",
+      "momentum": "accelerating",
+      "still_unsolved": "1000 cycles <10% loss, no fire",
+      "timeline": [],
+      "last_update": "2026-11-14"
+    },
+    {
+      "id": "energy-grid-001",
+      "domain": "energy",
+      "stage": "papers",
+      "title": "Grid at 100% Renewables",
+      "question": "Can grid run 100% renewables without blackouts?",
+      "labs": [
+        "NREL",
+        "ETH Zurich"
+      ],
+      "status": "studying",
+      "importance": 92,
+      "difficulty": 85,
+      "proximity": "5y",
+      "momentum": "flat",
+      "still_unsolved": "Real-time balancing without fossil backup",
+      "timeline": [],
+      "last_update": "2026-11-14"
+    }
+  ]
+}

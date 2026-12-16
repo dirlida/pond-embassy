@@ -1,0 +1,11 @@
+# GLOSSARY - Words We Use, Exactly
+- Seal: 1 line in chain.json, 1 proof of time, never edit.
+- Chain: all seals linked by SHA256 head. Break one, break all.
+- Wall time: real clock. Can be faked.
+- Mono time: phone uptime clock. Hard to fake backwards.
+- Wall_gap / Mono_gap: time between seals, should both be ~600s.
+- Verify: check last seals, chain, time. ALL PASS = trust. FAIL = stop.
+- Mapped: proven. Moving: in progress. For Later: parked, honest.
+- Core: engine, ~/pond/core/. Infra: everything outside core, how we think/work.
+- Archive: proof, never delete. Museum: history, never run as live.
+- POND: the whole project. Marrakesh, Termux, one phone, one chain.

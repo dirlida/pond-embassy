@@ -1,0 +1,20 @@
+{
+  "name": "ai-computation",
+  "title": "Ai Computation",
+  "world": {
+    "summary": "World state for ai-computation.",
+    "items": []
+  },
+  "library": {
+    "summary": "Sources for ai-computation.",
+    "sources": [],
+    "cases": []
+  },
+  "papers": {
+    "drafts": [],
+    "essays": [],
+    "cases": []
+  },
+  "state": "empty",
+  "cases": []
+}

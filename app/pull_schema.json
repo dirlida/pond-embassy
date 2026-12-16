@@ -1,0 +1,13 @@
+{
+  "required": ["domain","layer","title","source","source_country","status","evidence"],
+  "domain": "one of 16 in domains.json",
+  "layer": "papers | library | world",
+  "title": "string",
+  "source": "lab / paper / institution name - NOT buyer / deployment",
+  "source_country": "US | CN | UK | DE | FR | IL | SG | JP | KR | CH ...",
+  "deployment_country": "optional, where deployed, e.g. MA for Ouarzazate",
+  "status": "hypothesis | experiment | trial | preprint | breakthrough | in_motion | real_time",
+  "evidence": "url or doi or quote",
+  "superior_score": "0-100, calculated by criteria",
+  "boring": "true if quarterly stats / no mechanism - auto reject"
+}

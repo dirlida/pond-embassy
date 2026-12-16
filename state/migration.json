@@ -1,0 +1,10 @@
+{
+  "migration": "python -> C",
+  "last_python_head": 3513,
+  "next_c_head": 3514,
+  "cutover_time": "2026-11-06 15:17 Africa/Casablanca",
+  "rule": "from 3514 onward, only C ticks. Python mirrors only.",
+  "kernel": "pond-32k-v14-live.bin",
+  "kernel_size": 24528,
+  "kernel_limit": 32768
+}

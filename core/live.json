@@ -1,0 +1,11 @@
+{
+  "HEAD": "9a72670d4f2d393a18dba045e22fcdb05404d9c2bcdc4e4c843b31952aa805e7",
+  "LIVE": 8630,
+  "COUNT": 8630,
+  "TS": "2026-12-16T13:18:13+00:00",
+  "TEMP": "30.9C",
+  "TEMP_SOURCE": "BATTERY",
+  "AIR_TEMP": 22.2,
+  "DRIFT": 0.05,
+  "INTERVAL": 600
+}

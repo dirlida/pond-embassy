@@ -1,0 +1,77 @@
+{
+  "finance": {
+    "updated": "2026-12-16 13:18 UTC",
+    "items": [
+      {
+        "symbol": "BTC",
+        "price": "43,841",
+        "change": "-4.23%",
+        "mood": "crashing"
+      },
+      {
+        "symbol": "ETH",
+        "price": "1,371.00",
+        "change": "-2.13%",
+        "mood": "sliding"
+      },
+      {
+        "symbol": "USD/MAD",
+        "price": "10.2500",
+        "change": "live",
+        "mood": "live"
+      },
+      {
+        "symbol": "EUR/MAD",
+        "price": "11.0215",
+        "change": "live",
+        "mood": "live"
+      },
+      {
+        "symbol": "S&P 500",
+        "price": "6,893.46",
+        "change": "-2.44%",
+        "mood": "sliding"
+      },
+      {
+        "symbol": "NASDAQ",
+        "price": "23,106.43",
+        "change": "-2.04%",
+        "mood": "sliding"
+      },
+      {
+        "symbol": "GOLD",
+        "price": "3,667.80",
+        "change": "-1.88%",
+        "mood": "sliding"
+      },
+      {
+        "symbol": "WTI",
+        "price": "77.75",
+        "change": "+2.20%",
+        "mood": "spiking"
+      },
+      {
+        "symbol": "DXY",
+        "price": "106.31",
+        "change": "+0.56%",
+        "mood": "climbing"
+      },
+      {
+        "symbol": "VIX",
+        "price": "24.24",
+        "change": "-4.57%",
+        "mood": "sliding"
+      },
+      {
+        "symbol": "US 10Y",
+        "price": "4.84%",
+        "change": "-0.41%",
+        "mood": "flat"
+      }
+    ],
+    "headlines": [
+      "Live pull - CoinGecko + exchangerate-api + Yahoo. No more Nov 14 fossil.",
+      "Check POND /api/finance - updated timestamp should be today."
+    ]
+  }
+}

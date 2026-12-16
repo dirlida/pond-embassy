@@ -1,0 +1,21 @@
+{
+  "name": "law",
+  "title": "Law",
+  "desc": "Courts, treaties, constitutions, rights, contracts",
+  "state": "empty",
+  "world": {
+    "summary": "",
+    "items": []
+  },
+  "library": {
+    "summary": "",
+    "sources": [],
+    "cases": []
+  },
+  "papers": {
+    "drafts": [],
+    "essays": [],
+    "cases": []
+  },
+  "cases": []
+}

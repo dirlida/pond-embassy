@@ -1,0 +1,21 @@
+{
+  "name": "materials",
+  "title": "Materials",
+  "desc": "Metals, minerals, sand, steel, lithium, copper",
+  "state": "empty",
+  "world": {
+    "summary": "",
+    "items": []
+  },
+  "library": {
+    "summary": "",
+    "sources": [],
+    "cases": []
+  },
+  "papers": {
+    "drafts": [],
+    "essays": [],
+    "cases": []
+  },
+  "cases": []
+}

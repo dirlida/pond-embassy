@@ -1,0 +1,20 @@
+{
+  "name": "choke-points",
+  "title": "Choke Points",
+  "world": {
+    "summary": "World state for choke-points.",
+    "items": []
+  },
+  "library": {
+    "summary": "Sources for choke-points.",
+    "sources": [],
+    "cases": []
+  },
+  "papers": {
+    "drafts": [],
+    "essays": [],
+    "cases": []
+  },
+  "state": "empty",
+  "cases": []
+}

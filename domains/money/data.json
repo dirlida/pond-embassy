@@ -1,0 +1,20 @@
+{
+  "name": "money",
+  "title": "Money",
+  "world": {
+    "summary": "World state for money.",
+    "items": []
+  },
+  "library": {
+    "summary": "Sources for money.",
+    "sources": [],
+    "cases": []
+  },
+  "papers": {
+    "drafts": [],
+    "essays": [],
+    "cases": []
+  },
+  "state": "empty",
+  "cases": []
+}

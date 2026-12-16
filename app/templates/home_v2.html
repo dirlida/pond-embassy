@@ -1,0 +1,653 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POND</title><style>
+
+/* Finance BIG briefing - view only, no seals */
+#homeOnly .financeBig { grid-column: 1 / -1 !important; padding: 20px !important; }
+#homeOnly .financeBig .financeRow { font-size: 18px !important; padding: 10px 0 !important; display:flex; justify-content:space-between; gap:10px; }
+#homeOnly .financeBig .financeRow b { font-size: 20px !important; }
+#homeOnly .financeBig .finMood { font-size: 12px; opacity:.7; }
+#homeOnly .financeBig .finHead { margin-top:14px; border-top:1px solid #222; padding-top:10px; font-size:14px; line-height:1.5; }
+#homeOnly .financeBig .finHead b { display:block; margin-bottom:6px; font-size:15px; }
+#homeOnly .financeBig .finHead div { margin:6px 0; }
+#homeOnly .financeBig #wFinanceUpd { font-size:13px !important; margin-top:10px; opacity:.8; }
+
+
+#homeOnly { display: block; }
+body[data-view="world"] #homeOnly,
+body[data-view="library"] #homeOnly,
+body[data-view="papers"] #homeOnly,
+body[data-view="core"] #homeOnly { display: none !important; }
+
+
+
+body[data-view="core"] #homeWidgets,
+body[data-view="core"] #homeWidgets2,
+body[data-view="world"] #homeWidgets,
+body[data-view="world"] #homeWidgets2,
+body[data-view="library"] #homeWidgets,
+body[data-view="library"] #homeWidgets2,
+body[data-view="papers"] #homeWidgets,
+body[data-view="papers"] #homeWidgets2 { display: none !important; }
+body[data-view="home"] #homeWidgets,
+body[data-view="home"] #homeWidgets2 { display: grid !important; }
+
+
+/* Finance enlarged - Moon + Week removed 2026-11-14 */
+.financeBig { grid-column: 1 / -1 !important; padding: 18px !important; }
+.financeBig .financeRow { font-size: 17px !important; padding: 12px 0 !important; }
+.financeBig .financeRow b { font-size: 19px !important; }
+.financeBig .w-label { font-size: 15px !important; }
+.financeBig #wFinanceUpd { font-size: 13px !important; }
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:64px}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid #262626;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:22px;font-weight:800;letter-spacing:.5px}
+header .right{font-size:11px;text-align:right;color:#a8a8a8;line-height:1.4}
+header .dot{display:inline-block;width:7px;height:7px;background:#fff;border-radius:50%;margin-right:4px;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+.topTabs{display:flex;border-bottom:1px solid #262626;position:sticky;top:53px;background:#000;z-index:15}
+.topTabs button{flex:1;background:none;border:0;color:#a8a8a8;padding:12px 0;font-size:13px;font-weight:600}
+.topTabs button.on{color:#fff;border-bottom:1.5px solid #fff}
+.subbar{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;scrollbar-width:none}
+.subbar button{white-space:nowrap;background:#000;border:1px solid #363636;color:#fff;padding:7px 14px;border-radius:999px;font-size:12px}
+.subbar button.on{background:#fff;color:#000;border-color:#fff}
+.pullBtn{margin:10px 14px;width:calc(100% - 28px);background:#fff;color:#000;border:0;padding:12px;border-radius:999px;font-weight:700;font-size:14px}
+#pullForm{display:none;margin:10px 14px;border:1px solid #262626;border-radius:14px;padding:14px;background:#0a0a0a}
+#pullForm input,#pullForm select{width:100%;margin:6px 0;padding:11px;background:#000;border:1px solid #363636;color:#fff;border-radius:10px;font-size:14px}
+#pullForm button{width:100%;padding:12px;background:#fff;color:#000;border:0;border-radius:999px;font-weight:700;margin-top:6px}
+.feed{padding:0 0 10px}
+.card{border-bottom:1px solid #262626;padding:14px;cursor:pointer}
+.card:active{background:#0a0a0a}
+.card .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.card .who{display:flex;gap:10px;align-items:center}
+.avatar{width:32px;height:32px;border-radius:50%;border:1px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.card .who b{font-size:13px}.card .who span{display:block;font-size:11px;color:#a8a8a8;font-weight:400}
+.card .time{font-size:11px;color:#a8a8a8}
+.card h3{font-size:15px;line-height:1.45;font-weight:400;margin:6px 0}
+.card .meta{font-size:12px;color:#a8a8a8;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid #363636;padding:4px 9px;border-radius:999px;font-size:11px;background:none;color:#fff}
+.pill:active{background:#fff;color:#000}
+.card .ev{font-size:12px;color:#fff;word-break:break-all;margin-top:8px;opacity:.85;text-decoration:underline;text-underline-offset:3px}
+.empty{text-align:center;color:#a8a8a8;padding:50px 16px;line-height:1.6;font-size:14px}
+.empty b{color:#fff;font-size:16px}
+.coreStat{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px}
+.coreStat div{border:1px solid #262626;border-radius:12px;padding:12px;text-align:center;cursor:pointer}
+.coreStat div:active{background:#111}
+.coreStat b{display:block;font-size:18px}.coreStat span{font-size:11px;color:#a8a8a8}
+.coreStat small{display:block;font-size:11px;color:#a8a8a8;margin-top:4px}
+.graphBox{margin:0 14px;border:1px solid #262626;border-radius:14px;padding:12px}
+.graphBox h3{font-size:13px;margin-bottom:8px}.graphBox canvas{width:100%;height:140px;display:block}
+.graphBox .legend{font-size:11px;color:#a8a8a8;margin-top:8px;display:flex;justify-content:space-between}
+.sealGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px}
+.sealCard{border:1px solid #262626;border-radius:12px;padding:12px;cursor:pointer}
+.sealCard:active{background:#111}
+.sealCard b{font-size:14px}.sealCard .t{font-size:11px;color:#a8a8a8;margin-top:4px}.sealCard .stamps{font-size:12px;line-height:1.4;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sealCard .headShort{font-size:11px;color:#a8a8a8;word-break:break-all;margin-top:6px}
+.thread{padding:0 14px 12px}.bubble{border:1px solid #262626;border-radius:12px;padding:10px 12px;margin:8px 0;background:#0a0a0a}
+.bubble .t{font-size:11px;color:#a8a8a8}.bubble .msg{font-size:13px;line-height:1.45;margin-top:4px}
+/* Detail sheet */
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:50;display:none;align-items:flex-end;justify-content:center}
+#sheet.open{display:flex}
+.sheetInner{background:#0a0a0a;border-top:1px solid #363636;border-radius:20px 20px 0 0;width:100%;max-height:85vh;overflow:auto;padding:18px}
+.sheetInner h2{font-size:18px;line-height:1.4}.sheetInner p{font-size:13px;color:#a8a8a8;margin-top:10px;line-height:1.5}.sheetInner .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.sheetInner .btn{flex:1;padding:12px;border-radius:999px;border:1px solid #363636;background:#000;color:#fff;font-weight:600}
+.sheetInner .btn.primary{background:#fff;color:#000;border-color:#fff}
+.sheetInner .close{width:100%;padding:10px;background:none;border:0;color:#a8a8a8;margin-top:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:1px solid #262626;display:flex;z-index:30}
+nav button{flex:1;background:none;border:0;color:#a8a8a8;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button.on{color:#fff}
+nav button svg{width:24px;height:24px}
+nav button span{font-size:10px}
+
+/* NO TOP TABS - bottom nav only */
+.topTabs, .tabBar, .topMenu, #topTabs, .filterPills { display:none !important; }
+.main { padding-top:8px !important; }
+<style>#feedTabs{display:none!important}</style>
+<style id="swipeFX">
+/* SWIPE FX */
+[id^="view-"]{ transition: transform .28s cubic-bezier(.2,.9,.25,1), opacity .28s; will-change: transform; }
+.view-out-left{ transform: translateX(-38%) !important; opacity:.25 !important; }
+.view-out-right{ transform: translateX(38%) !important; opacity:.25 !important; }
+.view-in-left{ animation: viewInL .28s cubic-bezier(.2,.9,.25,1); }
+.view-in-right{ animation: viewInR .28s cubic-bezier(.2,.9,.25,1); }
+@keyframes viewInL{ from{ transform: translateX(-38%); opacity:.2; } to{ transform: translateX(0); opacity:1; } }
+@keyframes viewInR{ from{ transform: translateX(38%); opacity:.2; } to{ transform: translateX(0); opacity:1; } }
+#viewToast{ position:fixed; top:42%; left:0; right:0; text-align:center; font-size:42px; font-weight:900; letter-spacing:6px; color:#fff; opacity:0; pointer-events:none; z-index:999; text-transform:uppercase; text-shadow:0 0 30px rgba(255,255,255,.4); transition:opacity .25s; }
+#viewToast.show{ opacity:.92; }
+#swipeBar{ position:fixed; top:0; left:0; height:2px; background:#fff; width:0%; z-index:1000; opacity:.7; transition:width .1s; }
+nav button{ transition: all .2s; }
+nav button.on{ transform: scale(1.12); text-shadow:0 0 12px rgba(255,255,255,.6); }
+</style>
+
+<style id="homeWidgets">
+.widgets{ padding:10px 12px 4px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.w{ background:#0a0a0a; border:1px solid #222; border-radius:14px; padding:12px; }
+.w.big{ grid-column: span 2; }
+.w-label{ font-size:10px; letter-spacing:2px; color:#888; text-transform:uppercase; }
+.w-big{ font-size:34px; font-weight:900; line-height:1.05; }
+.w-sub{ font-size:12px; color:#aaa; margin-top:4px; }
+.cal{ display:flex; gap:6px; margin-top:8px; }
+.cal-day{ flex:1; text-align:center; border:1px solid #222; border-radius:10px; padding:8px 2px; }
+.cal-day.today{ background:#fff; color:#000; border-color:#fff; }
+.cal-day .dow{ font-size:9px; letter-spacing:1px; opacity:.7; }
+.cal-day .num{ font-size:16px; font-weight:800; }
+.mini-row{ display:flex; justify-content:space-between; font-size:12px; padding:5px 0; border-bottom:1px solid #111; }
+.mini-row:last-child{ border-bottom:none; }
+.mini-row b{ font-weight:700; }
+</style>
+<style id="widgets2">
+.progress{height:8px;background:#1a1a1a;border-radius:99px;overflow:hidden;margin-top:8px}
+.progress>div{height:100%;background:#fff;border-radius:99px;transition:width 1s linear}
+.weekBars{display:flex;gap:6px;align-items:flex-end;height:70px;margin-top:10px}
+.weekBar{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.weekBar .bar{width:100%;background:#fff;border-radius:6px 6px 0 0;min-height:4px}
+.weekBar .lbl{font-size:9px;color:#888}
+.moonWrap{display:flex;align-items:center;gap:12px;margin-top:8px}
+.moon{width:52px;height:52px;border-radius:50%;background:#111;border:1px solid #333;position:relative;overflow:hidden;flex-shrink:0}
+.moon .fill{position:absolute;top:0;bottom:0;left:0;background:#eee}
+.financeRow{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #111;font-size:13px}
+.finChg.down{color:#888}
+.focusCard{margin-top:8px;border:1px solid #222;border-radius:10px;padding:10px}
+</style></head><body><div id="swipeBar"></div><div id="viewToast"></div>
+<header><b>POND</b><div class="right"><span class="dot"></span><span id="liveTxt">LIVE</span><br><span id="headTxt"></span></div></header>
+
+<div id="view-home"><div id="homeOnly"><div class="widgets" id="homeWidgets">
+  <div class="w big">
+    <div class="w-label" id="wDate">--</div>
+    <div class="w-big" id="wClock">--:--</div>
+    <div class="w-sub">Rabat - GMT+0</div>
+    <div class="cal" id="wCal"></div>
+  </div>
+  <div class="w">
+    <div class="w-label">Pond State</div>
+    <div class="w-big" id="wSeals" style="font-size:24px">--</div>
+    <div class="w-sub" id="wHead">HEAD --</div>
+    <div class="w-sub" id="wNext">Next seal in --</div>
+  </div>
+  <div class="w">
+    <div class="w-label">Battery</div>
+    <div class="w-big" id="wTemp" style="font-size:24px">--</div>
+    <div class="w-sub" id="wWeather">Locating...</div>
+  </div>
+  <div class="w big">
+    <div class="w-label">Today</div>
+    <div><div class="mini-row"><span>Pulls today</span><b id="wTodayPulls">--</b></div><div class="mini-row"><span>Studied</span><b id="wTodayStudied">--</b></div><div class="mini-row"><span>World / Library / Papers</span><b id="wTodaySplit">--</b></div></div>
+  </div>
+</div><div class="widgets" id="homeWidgets2">
+  <div class="w big">
+    <div class="w-label">Next Seal</div>
+    <div class="w-big" id="wNextBig" style="font-size:24px">--:--</div>
+    <div class="progress"><div id="wNextBar" style="width:0%"></div></div>
+    <div class="w-sub" id="wNextSub">Seal #-- in --</div>
+  </div>
+
+  </div>
+  <div class="w big financeBig">
+    <div class="w-label">Finance & Markets - Day Metrics</div>
+    <div id="wFinanceRows"><div class="w-sub">Pull via WhatsApp</div></div><div class="finHead" id="wFinanceHead"></div>
+    <div class="w-sub" id="wFinanceUpd">Updated --</div>
+  </div>
+
+  <div class="w big"><div class="w-label">Focus - Last Studied</div><div class="focusCard" id="wFocus"><div class="w-sub">No studied seal yet.</div></div></div>
+</div>
+</div> <!-- /homeOnly -->
+
+
+
+<div id="view-world" style="display:none"><div class="subbar" id="worldDomains"></div><div class="feed" id="feed-world"></div></div>
+<div id="view-library" style="display:none"><div class="subbar" id="libDomains"></div><div class="feed" id="feed-library"></div></div>
+<div id="view-papers" style="display:none"><div class="subbar"><button class="on" onclick="setPaperKind('all',this)">All</button><button onclick="setPaperKind('drafts',this)">Drafts</button><button onclick="setPaperKind('essays',this)">Essays</button></div><div class="feed" id="feed-papers"></div></div>
+
+<div id="view-core" style="display:none">
+<div class="coreStat">
+<div onclick="loadCore()"><b id="coreSeals">—</b><span>SEALS</span><small id="coreSealsSub">tap to refresh</small></div>
+<div onclick="openSealDetail('head')"><b id="coreHead">—</b><span>HEAD</span><small id="coreHeadSub">tap to copy</small></div>
+<div onclick="openSealDetail('temp')"><b id="coreTemp">—</b><span>TEMP</span><small>device temp</small></div>
+<div onclick="openSealDetail('next')"><b id="coreNext">—</b><span>NEXT SEAL IN</span><small id="coreNextSub">600s cycle</small></div>
+</div>
+<div class="graphBox"><h3>Live Sealing — stamps per seal (last 50) <span id="graphLive" style="color:#fff">● LIVE</span></h3><div style="height:4px;background:#262626;border-radius:999px;overflow:hidden;margin-bottom:10px"><div id="graphProgress" style="height:100%;background:#fff;width:0%"></div></div><canvas id="sealGraph" width="600" height="280"></canvas><div class="legend"><span id="graphLeft">—</span><span id="graphRight">live • updates every 30s</span></div></div>
+<div style="padding:14px 14px 4px"><b style="font-size:14px">Last 10 Seals</b> <span style="font-size:11px;color:#a8a8a8">tap a seal for detail</span></div>
+<div class="sealGrid" id="sealGrid"></div>
+<div class="thread" id="coreThread"></div>
+</div>
+
+<div id="sheet" onclick="if(event.target===this) closeSheet()"><div class="sheetInner" id="sheetInner"></div></div>
+
+<nav>
+<button class="on" onclick="location.href='/'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+<button onclick="location.href='/world'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>World</span></button>
+<button onclick="location.href='/library'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h13a2 2 0 0 1 2 2v14l-2-1H4z"/><path d="M4 4v16"/></svg><span>Library</span></button>
+<button onclick="location.href='/papers'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span>Papers</span></button>
+<button onclick="location.href='/core'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V5z"/><path d="M9 12l2 2 4-4"/></svg><span>Core</span></button>
+</nav>
+
+<script>
+let feedTab='all', curView='{{initial_view|default("home")}}', worldDomain='all', libDomain='all', paperKind='all', filterDomain=null, filterStatus=null, filterCountry=null, allItems=[], worldItems=[], libItems=[], paperItems=[], chainCache=[], liveCache=null, nextSealAt=null;
+const DOMAINS=["energy","ai-computation","health","earth","water","food","materials","transport","money","power","law","time","information","cyber","choke-points","pond-build"];
+function esc(s){return String(s||'').replace(/</g,'&lt;')}
+function avatar(d){return (d||'?').slice(0,1).toUpperCase()}
+function card(x,i){
+  // HEADLINE ONLY in feed - tap -> full case page. Detail lives in /case/<id>, not in feed.
+  const cid = (x.case && x.case.id) ? x.case.id : '';
+  const go = cid ? `location.href='/case/${cid}'` : `openItem(${i})`;
+  return `<div class="card" onclick="${go}"><div class="head"><div class="who"><div class="avatar" onclick="event.stopPropagation();filterByDomain('${esc(x.domain)}')">${avatar(x.domain)}</div><div><b onclick="event.stopPropagation();filterByDomain('${esc(x.domain)}')">${esc(x.domain)}</b><span>${esc(x.layer)} • ${esc(x.source||'')}</span></div></div><div class="time">${esc((x.utc||'').slice(5,16).replace('T',' '))}</div></div><h3>${esc(x.title||'')}</h3><div class="meta"><button class="pill" onclick="event.stopPropagation();filterByStatus('${esc(x.status)}')">${esc(x.status||'—')}</button><button class="pill" onclick="event.stopPropagation();filterByDomain('${esc(x.domain)}')">${x.score||0}/100</button></div></div>`;
+}
+function emptyHTML(t){return `<div class="empty"><b>Empty is honest.</b><br>${t}<br><button class="pill" style="margin-top:12px;padding:10px 18px" onclick="clearFilters()">Clear filters</button></div>`}
+function togglePull(){let f=document.getElementById('pullForm');f.style.display=f.style.display==='block'?'none':'block'}
+function setFeedTab(t,el){feedTab=t;clearFilters(true);document.querySelectorAll('#feedTabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');loadFeed()}
+function setPaperKind(k,el){paperKind=k;document.querySelectorAll('#view-papers .subbar button').forEach(b=>b.classList.remove('on'));el.classList.add('on');loadPapers()}
+function clearFilters(silent){filterDomain=null;filterStatus=null;filterCountry=null;if(!silent){try{let ft=document.getElementById('feedTabs'); if(ft) ft.style.display='none';}catch(e){} loadFeed();loadWorld();loadLibrary();loadPapers();}}
+function filterByDomain(d){filterDomain=d;go(curView,document.querySelector('nav button'));loadFeed()}
+function filterByStatus(s){filterStatus=s;loadFeed()}
+function filterByCountry(c){filterCountry=c;loadFeed()}
+function openEvidence(ev){if(ev.startsWith('http')) window.open(ev,'_blank'); else openSheet(`<h2>Evidence</h2><p>${esc(ev)}</p><div class="row"><button class="btn primary" onclick="navigator.clipboard.writeText('${esc(ev)}');this.textContent='Copied ✓'">Copy Evidence</button></div><button class="close" onclick="closeSheet()">Close</button>`)}
+function openItem(i){let x=allItems[i];if(!x) return;openSheet(`<h2>${esc(x.title||'')}</h2><p>Domain: <b style="color:#fff">${esc(x.domain)}</b> • Layer: ${esc(x.layer)}<br>Source: ${esc(x.source||'—')} • ${esc(x.source_country||'—')}<br>Status: ${esc(x.status||'—')} • Score: ${x.score||0}/100<br>Time: ${esc(x.utc||'—')}<br>Evidence: ${esc(x.evidence||'—')}</p><div class="row"><button class="btn primary" onclick="filterByDomain('${esc(x.domain)}');closeSheet()">See all ${esc(x.domain)}</button><button class="btn" onclick="filterByStatus('${esc(x.status)}');closeSheet()">Same status</button></div><div class="row"><button class="btn" onclick="openEvidence('${esc(x.evidence)}')">Open Evidence</button><button class="btn" onclick="navigator.clipboard.writeText('${esc(x.title||'')}');this.textContent='Copied ✓'">Copy Title</button></div><button class="close" onclick="closeSheet()">Close</button>`)}
+function openSheet(html){document.getElementById('sheetInner').innerHTML=html;document.getElementById('sheet').classList.add('open')}
+function closeSheet(){document.getElementById('sheet').classList.remove('open')}
+function go(view,el){
+  curView=view;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));if(el)el.classList.add('on');
+  document.querySelectorAll('[id^="view-"]').forEach(el=>el.style.display='none');['home','world','library','papers','core'].forEach(v=>document.getElementById('view-'+v).style.display=v===view?'block':'none');
+  if(view==='home') loadFeed();
+  if(view==='world') loadWorld();
+  if(view==='library') loadLibrary();
+  if(view==='papers') loadPapers();
+  if(view==='core') loadCore();
+  window.scrollTo(0,0);
+}
+function applyFilters(items){return items.filter(x=>(!filterDomain||x.domain===filterDomain)&&(!filterStatus||x.status===filterStatus)&&(!filterCountry||x.source_country===filterCountry))}
+async function loadFeed(){
+  let r=await fetch('/api/feed?tab='+feedTab+'&limit=100');let j=await r.json();
+  allItems=applyFilters(j.items);
+  let f=document.getElementById('feed');
+  let banner=(filterDomain||filterStatus||filterCountry)?`<div style="padding:10px 14px;font-size:12px">Filter: ${filterDomain||''} ${filterStatus||''} ${filterCountry||''} <button class="pill" onclick="clearFilters()">✕ Clear</button></div>`:'';
+  f.innerHTML=banner+(!allItems.length?emptyHTML('No pulls match this filter.') : allItems.map((x,i)=>card(x,i)).join(''));
+  updateLive();
+}
+async function loadWorld(){
+  let r=await fetch('/api/feed?tab=world&limit=100');let j=await r.json();worldItems=j.items; allItems=j.items;
+  document.getElementById('worldDomains').innerHTML=`<button class="${worldDomain==='all'?'on':''}" onclick="worldDomain='all';loadWorld()">All</button>`+DOMAINS.map(d=>`<button class="${worldDomain===d?'on':''}" onclick="worldDomain='${d}';loadWorld()">${d}</button>`).join('');
+  let items=j.items.filter(x=>worldDomain==='all'||x.domain===worldDomain);
+  document.getElementById('feed-world').innerHTML=!items.length?emptyHTML('No world items for '+worldDomain+'.'):items.map((x,i)=>card(x,i)).join('');
+}
+async function loadLibrary(){
+  let r=await fetch('/api/feed?tab=library&limit=100');let j=await r.json();allItems=j.items;
+  document.getElementById('libDomains').innerHTML=`<button class="${libDomain==='all'?'on':''}" onclick="libDomain='all';loadLibrary()">All</button>`+DOMAINS.map(d=>`<button class="${libDomain===d?'on':''}" onclick="libDomain='${d}';loadLibrary()">${d}</button>`).join('');
+  let items=j.items.filter(x=>libDomain==='all'||x.domain===libDomain);
+  document.getElementById('feed-library').innerHTML=!items.length?emptyHTML('No library items for '+libDomain+'.'):items.map((x,i)=>card(x,i)).join('');
+}
+async function loadPapers(){
+  let r=await fetch('/api/feed?tab=papers&limit=100');let j=await r.json();allItems=j.items;
+  let items=j.items;if(paperKind!=='all')items=items.filter(x=>x.kind===paperKind);
+  document.getElementById('feed-papers').innerHTML=!items.length?emptyHTML('No papers — drafts / essays empty.'):items.map((x,i)=>card(x,i)).join('');
+}
+let graphAnim=0;
+function drawGraph(){
+  graphAnim+=0.08;
+  let prog=1;
+  try{ if(nextSealAt){ prog=1-Math.max(0,(nextSealAt-Date.now())/600000); } }catch(e){}
+  let bar=document.getElementById('graphProgress');
+  if(bar) bar.style.width=Math.floor(prog*100)+'%';
+
+  let c=document.getElementById('sealGraph');if(!c)return;let ctx=c.getContext('2d');let W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#262626';ctx.lineWidth=1;for(let y=0;y<=4;y++){let yy=y*H/4;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(W,yy);ctx.stroke()}
+  let data=chainCache.slice(-50);if(!data.length)return;
+  let max=Math.max(1,...data.map(s=>(s.stamps||[]).length));
+  ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();
+  data.forEach((s,i)=>{let x=i/(Math.max(1,data.length-1))*W;let y=H-((s.stamps||[]).length/max)*(H-20)-5;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();
+  ctx.fillStyle='#fff';data.forEach((s,i)=>{let x=i/(Math.max(1,data.length-1))*W;let y=H-((s.stamps||[]).length/max)*(H-20)-5;let isLast=i===data.length-1;ctx.beginPath();ctx.arc(x,y,isLast?5+Math.sin(graphAnim)*2:3,0,Math.PI*2);ctx.fill()});
+  document.getElementById('graphLeft').textContent='#'+data[0].n+' → #'+data[data.length-1].n+' • max '+max+' stamps/seal';
+}
+function tickNext(){
+  if(!nextSealAt)return;
+  let diff=Math.max(0,Math.floor((nextSealAt-Date.now())/1000));
+  let m=Math.floor(diff/60),s=diff%60;
+  let txt=m+':'+String(s).padStart(2,'0');
+  // Core widgets
+  let cn=document.getElementById('coreNext'); if(cn) cn.textContent=txt;
+  let cs=document.getElementById('coreNextSub'); if(cs) cs.textContent=diff<=30?'sealing soon…':'600s cycle';
+  // Home widgets - THIS was missing, Home held till refresh
+  let hn=document.getElementById('wNext'); if(hn) hn.textContent=diff===0?'Next seal in 0:00 - sealing soon':'Next seal in '+txt;
+  let hb=document.getElementById('wNextBig'); if(hb) hb.textContent=txt;
+  let hs=document.getElementById('wNextSub'); if(hs){
+    let mm=hs.textContent.match(/Seal #(\d+)/);
+    // Keep seal number, update countdown
+    if(mm) hs.textContent='Seal #'+mm[1]+' in '+m+'m '+s+'s';
+    else hs.textContent='Next seal in '+m+'m '+s+'s';
+  }
+  let bar=document.getElementById('wNextBar'); if(bar) bar.style.width=Math.max(0,Math.min(100,100-(diff/600*100)))+'%';
+}
+async function loadCore(){
+  let live=await (await fetch('/api/live')).json();liveCache=live;
+  document.getElementById('coreSeals').textContent=live.seals;
+  document.getElementById('coreSealsSub').textContent='live #'+live.seals;
+  document.getElementById('coreHead').textContent=(live.head||'').slice(0,8);
+  document.getElementById('coreHeadSub').textContent=(live.head||'').slice(0,16);
+  document.getElementById('coreTemp').textContent=live.live.TEMP||'—';
+  let c=[]; try{ let s=await (await fetch('/api/seals')).json(); c=s.seals||s.chain||[]; }catch(e){} if(!c.length){ try{ let raw=await (await fetch('/api/chain')).json(); c=Array.isArray(raw)?raw:(raw.chain||raw.items||raw.blocks||[]); if(typeof c==='number') c=[]; }catch(e){} } chainCache=c;
+  let last10=c.slice(-10).reverse();
+  if(!c.length){ document.getElementById('sealGrid').innerHTML='<div style="grid-column:1/-1;border:1px solid #262626;border-radius:12px;padding:14px;font-size:13px">No chain list from /api/chain — LIVE still works. Tap SEALS to refresh, or paste the diagnostic output and I fix the key.</div>'; document.getElementById('coreThread').innerHTML=''; drawGraph(); return; }
+  document.getElementById('sealGrid').innerHTML=last10.map(s=>`<div class="sealCard" onclick="openSealDetail(${s.n})"><b>#${s.n}</b><div class="t">${String(s.utc||'').slice(11,19)} • ${(s.stamps||[]).length} stamp${(s.stamps||[]).length===1?'':'s'}</div><div class="stamps">${(s.stamps||[]).length? s.stamps.map(st=>esc(st.type)).join(' • ') : '✓ Empty — chain held'}</div><div class="headShort">${esc((s.head||'').slice(0,16))}</div></div>`).join('');
+  document.getElementById('coreThread').innerHTML=last10.slice(0,3).map(s=>`<div class="bubble"><div class="t">SEAL #${s.n}</div><div class="msg">${(s.stamps||[]).length? s.stamps.map(st=>esc(st.type)+' — '+esc(st.text||st.domain)).join('<br>') : '✓ Empty seal — no pulls.'}</div></div>`).join('');
+  drawGraph();
+  // next seal = last seal time + 600s
+  try{let last=c[c.length-1]||{};let t=new Date(last.ts||last.utc||last.closes||last.time||Date.now()).getTime();nextSealAt=t+600000;if(nextSealAt<Date.now()) nextSealAt=Date.now()+60000;}catch(e){nextSealAt=Date.now()+600000}
+  tickNext();
+}
+function openSealDetail(n){
+  if(n==='head'&&liveCache){navigator.clipboard.writeText(liveCache.head||'');openSheet(`<h2>HEAD</h2><p style="word-break:break-all">${esc(liveCache.head||'')}</p><button class="close" onclick="closeSheet()">Close</button>`);return}
+  if(n==='temp'){openSheet(`<h2>Temp</h2><p>Device temp: ${esc(liveCache?.live?.TEMP||'—')}<br>Drift: ${esc(liveCache?.live?.DRIFT||'—')}<br>Interval: 600s</p><button class="close" onclick="closeSheet()">Close</button>`);return}
+  if(n==='next'){openSheet(`<h2>Next Seal</h2><p>Next seal in <b style="color:#fff">${document.getElementById('coreNext').textContent}</b><br>Cycle: 600s • Engine: pond-auto<br>Pending stamps seal together, chain never edited.</p><button class="close" onclick="closeSheet()">Close</button>`);return}
+  let s=chainCache.find(x=>x.n===n);if(!s)return;
+  openSheet(`<h2>Seal #${s.n}</h2><p>Time: ${esc(s.utc||s.ts||'—')}<br>Head: <span style="word-break:break-all">${esc(s.head||'')}</span><br>Stamps: ${(s.stamps||[]).length}</p><div>${(s.stamps||[]).map(st=>`<div style="border:1px solid #262626;border-radius:10px;padding:10px;margin-top:8px;font-size:13px"><b>${esc(st.type)}</b><br>${esc(st.text||st.domain||'')}<br><span style="color:#a8a8a8">${esc(st.source||'')} • ${esc(st.status||'')} • score ${st.score||''}</span></div>`).join('')||'<p>✓ Empty seal — no pulls, chain held.</p>'}</div><div class="row"><button class="btn primary" onclick="navigator.clipboard.writeText('${esc(s.head||'')}');this.textContent='Copied ✓'">Copy Head</button></div><button class="close" onclick="closeSheet()">Close</button>`);
+}
+async function updateLive(){try{let l=await (await fetch('/api/live')).json();liveCache=l;document.getElementById('liveTxt').textContent='LIVE #'+l.seals;document.getElementById('headTxt').textContent='HEAD '+(l.head||'').slice(0,12)+' • '+(l.live.TEMP||'');}catch(e){}}
+
+goView(curView);setInterval(()=>{if(curView==='home')loadFeed();if(curView==='core')loadCore();updateLive()},30000);setInterval(()=>{tickNext();if(curView==='core'){drawGraph();let el=document.getElementById('graphLive');if(el)el.style.opacity=(Math.sin(Date.now()/300)+1)/2+0.3;}},1000);
+
+// SWIPE - left/right to switch views, bottom nav only
+let swipeX=null, swipeY=null;
+const VIEWS=['home','world','library','papers','core'];
+function goView(v){
+  let el=null;
+  document.querySelectorAll('nav button').forEach(b=>{ if(b.textContent.trim().toLowerCase()===v) el=b; });
+  go(v, el);
+}
+document.addEventListener('touchstart', e=>{
+  if(e.touches.length!==1) return;
+  swipeX=e.touches[0].clientX; swipeY=e.touches[0].clientY;
+},{passive:true});
+
+document.addEventListener('touchmove', e=>{
+  if(swipeX===null) return;
+  let dx=e.changedTouches[0].clientX-swipeX;
+  let dy=e.changedTouches[0].clientY-swipeY;
+  if(Math.abs(dx)<Math.abs(dy)*1.5) return;
+  let bar=document.getElementById('swipeBar'); if(bar) bar.style.width=Math.min(Math.abs(dx)/3,100)+'%';
+  let cur=document.getElementById('view-'+curView); if(cur) cur.style.transform='translateX('+(dx*0.28)+'px)';
+},{passive:true});
+
+document.addEventListener('touchend', e=>{
+  if(swipeX===null) return;
+  let dx=e.changedTouches[0].clientX-swipeX;
+  let dy=e.changedTouches[0].clientY-swipeY;
+  swipeX=null; swipeY=null; let _b=document.getElementById('swipeBar'); if(_b) _b.style.width='0%'; let _c=document.getElementById('view-'+curView); if(_c) _c.style.transform='';
+  // Only horizontal swipe, not vertical scroll. Must be >70px and more horizontal than vertical.
+  if(Math.abs(dx)<70 || Math.abs(dx)<Math.abs(dy)*1.5) return;
+  // Don't swipe when tapping a card detail / input
+  try{ if(e.target && e.target.closest && e.target.closest('input,textarea,select,button,.detail,.modal')) return; }catch(e){}
+  let i=VIEWS.indexOf(curView); if(i<0) i=0;
+  if(dx<0){ // swipe left -> next
+    goView(VIEWS[(i+1)%VIEWS.length], 1);
+  } else { // swipe right -> previous
+    goView(VIEWS[(i-1+VIEWS.length)%VIEWS.length], -1);
+  }
+},{passive:true});
+
+
+
+
+
+
+
+
+// HOME WIDGETS - REAL API SHAPES
+function parseSealDate(x){
+  let s = String(x.utc || x.date || x.ts || x.time || '').trim();
+  if(!s) return '';
+  if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+  let m = s.match(/^(\d{1,2})-(\d{1,2})/);
+  if(m) return '2026-'+String(m[1]).padStart(2,'0')+'-'+String(m[2]).padStart(2,'0');
+  return s.slice(0,10);
+}
+function sealText(x){
+  return String(x.text || x.content || x.title || x.summary || x.body || JSON.stringify(x) || '');
+}
+async function updateWidgetsAll(){
+  try{
+    let now = new Date();
+    let el = id => document.getElementById(id);
+    if(el('wClock')) el('wClock').textContent = now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    if(el('wDate')) el('wDate').textContent = now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    if(el('wCal')){
+      let h='';
+      for(let i=0;i<7;i++){ let d=new Date(now); d.setDate(now.getDate()+i); h+='<div class="cal-day'+(i===0?' today':'')+'"><div class="dow">'+d.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase()+'</div><div class="num">'+d.getDate()+'</div></div>'; }
+      el('wCal').innerHTML=h;
+    }
+    // LIVE - real shape: {seals, head, live:{TEMP, INTERVAL:600, TS}}
+    let live = null;
+    try{ live = await (await fetch('/api/live')).json(); }catch(e){ live = liveCache; }
+    if(live){
+      let inner = live.live || {};
+      if(el('wSeals')) el('wSeals').textContent = '#'+(live.seals || inner.LIVE || '--');
+      if(el('wHead')) el('wHead').textContent = 'HEAD '+String(live.head||inner.HEAD||'').slice(0,8);
+      if(el('wTemp')) el('wTemp').textContent = inner.TEMP || live.TEMP || '--';
+    }
+    // COND + MOON + SUNSET - parse from latest seal text (that's where they live)
+    let items = (typeof allItems!=='undefined' && allItems.length) ? allItems : [];
+    if(!items.length){
+      try{ let fj = await (await fetch('/api/feed')).json(); items = fj.items || fj.feed || fj.data || []; }catch(e){}
+      // Also try /api/world - feed may be there
+      if(!items.length){ try{ let wj = await (await fetch('/api/world')).json(); items = wj.items || wj.data || []; }catch(e){} }
+    }
+    if(items.length){
+      // Latest seal text
+      let txt = sealText(items[items.length-1] || items[0]);
+      // Moon: "moon waxing crescent 18%"
+      let moonM = txt.match(/moon\s+([a-z\s]+?)\s*(\d+)\s*%/i);
+      let moonPct = moonM ? parseFloat(moonM[2]) : 18;
+      let moonPhase = moonM ? moonM[1].trim() : 'Waxing Crescent';
+      // Cond: "18C cloudy" or "cloudy"
+      let condM = txt.match(/(\d+C\s+[a-z]+)|\b(cloudy|clear|sunny|rain|overcast|night|sun over[^,]+)/i);
+      let cond = condM ? condM[0] : '--';
+      // Sunset
+      let sunM = txt.match(/sunset was\s*([0-9:]+)/i);
+      if(el('wWeather')) el('wWeather').textContent = (window.__pondCity||'Agadir')+' - '+cond + (sunM ? ' - sunset '+sunM[1] : '');
+      if(el('wMoon')) el('wMoon').textContent = 'Moon '+moonPhase+' '+moonPct+'%';
+      if(el('wMoonFill')) el('wMoonFill').style.width = moonPct+'%';
+      if(el('wMoonPct')) el('wMoonPct').textContent = Math.round(moonPct)+'%';
+      if(el('wMoonPhase')) el('wMoonPhase').textContent = moonPhase;
+      // Today / split / week - use parseSealDate, local date
+      let localKey = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+      let todays = items.filter(x=>parseSealDate(x)===localKey);
+      if(el('wTodayPulls')) el('wTodayPulls').textContent = todays.length+' / '+items.length;
+      let w = items.filter(x=>x.layer==='world').length, l = items.filter(x=>x.layer==='library').length, pp = items.filter(x=>x.layer==='papers').length;
+      if(el('wTodaySplit')) el('wTodaySplit').textContent = w+' / '+l+' / '+pp;
+      if(el('wWeekBars')){
+        let counts=[];
+        for(let i=6;i>=0;i--){ let d=new Date(now); d.setDate(now.getDate()-i); let key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); counts.push({d:d,c:items.filter(x=>parseSealDate(x)===key).length}); }
+        let max=Math.max(1, ...counts.map(x=>x.c));
+        el('wWeekBars').innerHTML = counts.map((x,i)=>'<div class="weekBar'+(i===6?' today':'')+'"><div class="bar" style="height:'+Math.max(6, x.c/max*60)+'px"></div><div class="lbl">'+x.d.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase().slice(0,2)+'</div><div class="lbl">'+x.c+'</div></div>').join('');
+      }
+    }
+    // NEXT SEAL - from /api/chain.entries (same source as Core page) - NOT feed
+    try{
+      let r = await fetch('/api/chain');
+      let cj = await r.json();
+      let chain = cj.entries || cj.chain || cj.seals || (Array.isArray(cj) ? cj : null);
+      if(Array.isArray(chain) && chain.length){
+        let last = chain[chain.length-1];
+        let lastTs = last.ts || last.wall_ts || last.sealed_at || last.utc || last.closes || '';
+        let lastN = last.n || last.seal || 0;
+        let lastMs = (typeof lastTs === 'number' || /^\d{10}$/.test(String(lastTs))) ? parseInt(lastTs)*1000 : new Date(lastTs).getTime();
+        if(!isNaN(lastMs)){
+          let nxt = lastMs + 600000;
+          let remain = Math.max(0, nxt - Date.now());
+          let m = Math.floor(remain/60000), s = Math.floor((remain%60000)/1000);
+          if(el('wNext')) el('wNext').textContent = remain===0 ? 'Next seal in 0:00 - sealing soon' : 'Next seal in '+m+':'+String(s).padStart(2,'0');
+          if(el('wNextBig')) el('wNextBig').textContent = remain===0 ? '0:00' : m+':'+String(s).padStart(2,'0');
+          if(el('wNextBar')) el('wNextBar').style.width = Math.max(0, Math.min(100, 100-(remain/600000*100)))+'%';
+          if(el('wNextSub')) el('wNextSub').textContent = 'Seal #'+(parseInt(lastN)+1)+' in '+m+'m '+s+'s';
+          window.nextSealAt = nxt;
+          // Today / Week from chain STAMPS (not feed)
+          let stamps = [];
+          chain.forEach(b=>{ (b.stamps||[]).forEach(st=>{ stamps.push(st); }); });
+          let localKey = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+          let todays = stamps.filter(x=>parseSealDate(x)===localKey);
+          if(el('wTodayPulls')) el('wTodayPulls').textContent = todays.length+' pulls / '+stamps.length+' stamps';
+          if(el('wWeekBars')){
+            let counts=[];
+            for(let i=6;i>=0;i--){ let d=new Date(now); d.setDate(now.getDate()-i); let key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); counts.push({d:d,c:stamps.filter(x=>parseSealDate(x)===key).length}); }
+            let max=Math.max(1, ...counts.map(x=>x.c));
+            el('wWeekBars').innerHTML = counts.map((x,i)=>'<div class="weekBar'+(i===6?' today':'')+'"><div class="bar" style="height:'+Math.max(6, x.c/max*60)+'px"></div><div class="lbl">'+x.d.toLocaleDateString('en-GB',{weekday:'short'}).toUpperCase().slice(0,2)+'</div><div class="lbl">'+x.c+'</div></div>').join('');
+          }
+        }
+      }
+    }catch(e){ console.log('chain widgets err', e); }
+    // NEXT SEAL - use real nextSealAt (last seal + 600s), total 600s
+    if(typeof nextSealAt!=='undefined' && nextSealAt){
+      let remain = Math.max(0, nextSealAt - Date.now());
+      let m = Math.floor(remain/60000), s = Math.floor((remain%60000)/1000);
+      if(el('wNext')) el('wNext').textContent = 'Next seal in '+m+':'+String(s).padStart(2,'0');
+      if(el('wNextBig')) el('wNextBig').textContent = m+':'+String(s).padStart(2,'0');
+      if(el('wNextBar')) el('wNextBar').style.width = Math.max(0, Math.min(100, 100-(remain/600000*100)))+'%';
+      if(el('wNextSub')) el('wNextSub').textContent = 'Seal #'+((live&&live.seals?live.seals+1:'--'))+' in '+m+'m '+s+'s';
+    }
+    // MARKS - real shape: {marks:[{seal:4170, tag:studied, note, utc}]}
+    try{
+      let mj = await (await fetch('/api/marks')).json();
+      let marks = mj.marks || [];
+      let studied = marks.filter(m=>String(m.tag||'').toLowerCase()==='studied');
+      if(el('wTodayStudied')) el('wTodayStudied').textContent = studied.length+' total';
+      if(studied.length && el('wFocus')){
+        let last = studied[studied.length-1];
+        el('wFocus').innerHTML = '<div style="font-size:13px"><b>Seal #'+last.seal+'</b> - STUDIED</div><div class="w-sub">'+String(last.note||'No note').slice(0,140)+'</div><div class="w-sub">'+String(last.utc||'').slice(0,16)+'</div>';
+      }
+    }catch(e){}
+    // FINANCE - real shape works
+    try{
+      let fj = await (await fetch('/api/finance')).json();
+      let fin = (fj.finance && fj.finance.finance) ? fj.finance.finance : (fj.finance || {});
+      if(fin.items && fin.items.length && el('wFinanceRows')){
+        el('wFinanceRows').innerHTML = fin.items.map(it=>'<div class="financeRow"><span>'+it.symbol+' <span class="finMood">'+(it.mood||'')+'</span></span><span><b>'+it.price+'</b> <span class="finChg '+(String(it.change||'').startsWith('-')?'down':'up')+'">'+(it.change||'')+'</span></span></div>').join('');
+        if(el('wFinanceHead') && fin.headlines) el('wFinanceHead').innerHTML = '<b>Last 12h - What moved it</b>' + fin.headlines.map(h=>'<div>• '+h+'</div>').join('');
+      }
+      if(el('wFinanceUpd') && fin.updated) el('wFinanceUpd').textContent = 'Updated '+String(fin.updated).slice(0,10)+' '+String(fin.updated).slice(11,16)+' UTC';
+    }catch(e){}
+  }catch(e){ console.log('widgets err', e); }
+}
+setInterval(updateWidgetsAll, 30000);
+setTimeout(updateWidgetsAll, 300);
+
+
+
+
+// HOMEONLY GUARD - hide Home widgets on any non-Home tab, by nav click text
+document.addEventListener('click', function(e){
+  let btn = e.target.closest('a, button, div');
+  if(!btn) return;
+  let txt = (btn.textContent||'').toLowerCase().trim();
+  // Only bottom nav buttons have exactly one of these words
+  let view = null;
+  if(txt === 'home') view = 'home';
+  else if(txt === 'world') view = 'world';
+  else if(txt === 'library') view = 'library';
+  else if(txt === 'papers') view = 'papers';
+  else if(txt === 'core') view = 'core';
+  if(view){
+    document.body.dataset.view = view;
+    let ho = document.getElementById('homeOnly');
+    if(ho) ho.style.display = (view === 'home' ? '' : 'none');
+  }
+});
+document.body.dataset.view = 'home';
+
+
+
+// POND LIVE WEATHER - geolocation + Open-Meteo, no hardcoded city
+async function updatePondWeather(){
+  try{
+    let lat=30.42, lon=-9.6, city='Agadir';
+    try{
+      let pos = await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:4000}));
+      lat=pos.coords.latitude; lon=pos.coords.longitude;
+    }catch(e){}
+    let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&timezone=auto`);
+    let j=await r.json();
+    let cur=j.current||{};
+    window.__pondCity=city;
+    // reverse geocode city name if we moved
+    try{
+      let g=await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`)).json();
+      if(g.city||g.locality) window.__pondCity=g.city||g.locality;
+    }catch(e){}
+    if(el('wTemp')) el('wTemp').textContent = Math.round(cur.temperature_2m)+'C';
+    if(el('wWeather')) el('wWeather').textContent = window.__pondCity+' - '+Math.round(cur.wind_speed_10m)+' km/h wind, gusts '+Math.round(cur.wind_gusts_10m);
+  }catch(e){ console.log('weather fail',e); }
+}
+setInterval(updatePondWeather, 600000);
+setTimeout(updatePondWeather, 500);
+
+
+// POND LIVE WEATHER - geolocation + Open-Meteo, no hardcoded city
+async function updatePondWeather(){
+  try{
+    let lat=30.42, lon=-9.6, city='Agadir';
+    try{
+      let pos = await new Promise((res,rej)=>navigator.geolocation.getCurrentPosition(res,rej,{timeout:4000}));
+      lat=pos.coords.latitude; lon=pos.coords.longitude;
+    }catch(e){}
+    let r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m&timezone=auto`);
+    let j=await r.json();
+    let cur=j.current||{};
+    window.__pondCity=city;
+    try{
+      let g=await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`)).json();
+      if(g.city||g.locality) window.__pondCity=g.city||g.locality;
+    }catch(e){}
+    if(el('wTemp')) el('wTemp').textContent = Math.round(cur.temperature_2m)+'C';
+    if(el('wWeather')) el('wWeather').textContent = window.__pondCity+' - '+Math.round(cur.wind_speed_10m)+' km/h wind, gusts '+Math.round(cur.wind_gusts_10m);
+  }catch(e){ console.log('weather fail',e); }
+}
+setInterval(updatePondWeather, 600000);
+setTimeout(updatePondWeather, 500);
+
+// AUTO FINANCE - POND pulls prices itself, no Termux, no seal
+async function autoFetchFinance(){
+  try{
+    let updates = {};
+    // 1. BTC + ETH - CoinGecko (free, CORS ok)
+    try{
+      let r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true');
+      let j = await r.json();
+      if(j.bitcoin) updates['BTC'] = {price: String(Math.round(j.bitcoin.usd)), change: (j.bitcoin.usd_24h_change>=0?'+':'')+j.bitcoin.usd_24h_change.toFixed(2)+'%', mood: j.bitcoin.usd_24h_change < -3 ? 'crashing' : j.bitcoin.usd_24h_change < 0 ? 'sliding' : j.bitcoin.usd_24h_change < 1 ? 'flat' : 'climbing'};
+      if(j.ethereum) updates['ETH'] = {price: String(Math.round(j.ethereum.usd)), change: (j.ethereum.usd_24h_change>=0?'+':'')+j.ethereum.usd_24h_change.toFixed(2)+'%', mood: j.ethereum.usd_24h_change < -3 ? 'crashing' : j.ethereum.usd_24h_change < 0 ? 'sliding' : j.ethereum.usd_24h_change < 1 ? 'flat' : 'climbing'};
+    }catch(e){ console.log('coingecko fail', e); }
+    // 2. USD/MAD + EUR/MAD - Frankfurter / ECB (free, CORS ok)
+    try{
+      let r1 = await fetch('https://api.frankfurter.app/latest?from=USD&to=MAD');
+      let j1 = await r1.json(); if(j1.rates && j1.rates.MAD) updates['USD/MAD'] = {price: j1.rates.MAD.toFixed(4), change: '', mood: 'live'};
+      let r2 = await fetch('https://api.frankfurter.app/latest?from=EUR&to=MAD');
+      let j2 = await r2.json(); if(j2.rates && j2.rates.MAD) updates['EUR/MAD'] = {price: j2.rates.MAD.toFixed(4), change: '', mood: 'live'};
+    }catch(e){ console.log('frankfurter fail', e); }
+    // 3. GOLD - goldprice.org (free, CORS ok)
+    try{
+      let r = await fetch('https://data-asg.goldprice.org/db/XAU/USD');
+      let j = await r.json(); if(j.items && j.items[0]) updates['GOLD'] = {price: j.items[0].curr.toFixed(2), change: (j.items[0].chg>=0?'+':'')+j.items[0].chg.toFixed(2)+'%', mood: 'live'};
+    }catch(e){ console.log('gold fail', e); }
+    // 4. Apply to DOM - find rows by symbol text
+    if(Object.keys(updates).length){
+      document.querySelectorAll('#wFinanceRows .financeRow').forEach(row=>{
+        let sym = row.querySelector('span') ? row.querySelector('span').textContent.trim().split(' ')[0] : '';
+        // symbol is first word, e.g. BTC, USD/MAD
+        let fullSym = '';
+        for(let k in updates){ if(row.textContent.includes(k)) fullSym = k; }
+        if(fullSym && updates[fullSym]){
+          let u = updates[fullSym];
+          let b = row.querySelector('b'); if(b) b.textContent = u.price;
+          let chg = row.querySelector('.finChg'); if(chg && u.change) { chg.textContent = u.change; chg.className = 'finChg ' + (u.change.startsWith('-') ? 'down' : 'up'); }
+          let mood = row.querySelector('.finMood'); if(mood && u.mood) mood.textContent = u.mood;
+        }
+      });
+      let upd = document.getElementById('wFinanceUpd');
+      if(upd) upd.textContent = 'Updated ' + new Date().toISOString().slice(0,16).replace('T',' ') + ' UTC - Live auto-pull';
+      console.log('auto finance applied', updates);
+    }
+  }catch(e){ console.log('auto finance fail', e); }
+}
+setTimeout(autoFetchFinance, 1000);
+
+</script></body></html>
+<style>#feedTabs{display:none!important}</style>

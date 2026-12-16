@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><title>Library - POND</title><style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#EDEDED;font-family:Inter,system-ui,sans-serif}
+a{color:#fff;text-decoration:none}.wrap{max-width:720px;margin:0 auto;padding:18px 16px 48px}
+.top{display:flex;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:1px solid #222}
+h1{font-size:22px;margin:0}h2{font-size:15px;letter-spacing:.12em;margin:28px 0 10px}h3{font-size:15px;margin:0 0 6px}
+.sub{color:#9A9A9A;font-size:13px;line-height:1.5}.small{font-size:12px;color:#777}
+nav{display:flex;gap:16px;flex-wrap:wrap;padding:12px 0;font-size:13px}nav a{color:#B5B5B5}nav a.active{color:#fff;font-weight:600}
+.live{border:1px solid #222;border-radius:6px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#0A0A0A;font-size:13px;margin:14px 0}
+.pill{display:inline-block;border:1px solid #333;border-radius:999px;padding:3px 9px;font-size:11px;color:#B5B5B5;margin:2px 4px 2px 0}
+.pill.active{background:#fff;color:#000;border-color:#fff}
+.card{background:#0A0A0A;border:1px solid #222;border-radius:6px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.door{background:#0A0A0A;border:1px solid #222;border-radius:6px;padding:14px}
+.door b{font-size:14px;letter-spacing:.06em}.door p{color:#9A9A9A;font-size:12px;line-height:1.5;margin:8px 0}
+.go{display:inline-block;margin-top:6px;font-size:13px;border:1px solid #333;border-radius:4px;padding:7px 10px}
+button,input,textarea,select{background:#0A0A0A;color:#fff;border:1px solid #333;border-radius:4px;padding:10px;width:100%}button{cursor:pointer;background:#fff;color:#000;font-weight:600;border-color:#fff}
+input[type=text]{padding:10px}.footer{margin-top:32px;padding-top:14px;border-top:1px solid #222;color:#777;font-size:12px;text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap}.filter{margin:10px 0}
+.logo{width:56px;height:56px;flex-shrink:0}.top{display:flex;align-items:center;gap:12px}
+.grid{grid-template-columns:1fr 1fr !important;gap:10px !important}
+.door,.card{cursor:pointer}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr !important}.wrap{padding:14px 10px 40px}}
+</style><style>.pond-drift{animation:pond-drift 18s ease-in-out infinite alternate}@keyframes pond-drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-1.5%)}}</style><!-- POND-BG-START -->
+<style>
+body{margin:0;min-height:100vh;position:relative;color:#fff}
+body::before{content:"";position:fixed;inset:0;background:url('/static/ill/mind.jpg') center/cover no-repeat;opacity:.38;z-index:-2}
+body::after{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.78));z-index:-1}
+main,.container,.content,.page{position:relative;z-index:1}
+.card,.panel,.box{background:rgba(0,0,0,.45)!important;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}
+a{color:#fff}
+</style>
+<!-- POND-BG-END --></head><body><div class='wrap'><div class='top'><div class="logo"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="26" r="22" stroke="white" stroke-width="1.6"/><circle cx="26" cy="26" r="15" stroke="white" stroke-width="1.6"/><circle cx="26" cy="26" r="8" stroke="white" stroke-width="1.6"/><circle cx="26" cy="26" r="2.2" fill="white"/><circle cx="42" cy="42" r="9" fill="black" stroke="white" stroke-width="1.4"/><path d="M38.5 42l2.5 2.5 4.5-5" stroke="#7AA88A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>POND</h1><div class='sub'>Proof of Nature • Empty is honest • Localhost only</div></div></div><nav><a href="/">Home</a><a href="/domains">Domains</a><a href="/world">World</a><a href="/library">Library</a><a href="/papers">Papers</a><a href="/core">Core</a></nav><h2>LIBRARY</h2><p class='sub'>Study — sources to learn from.</p><div class='row filter'><a class='pill' href='/library'>All</a><a class='pill' href='/library?domain=energy'>energy</a><a class='pill' href='/library?domain=water'>water</a><a class='pill' href='/library?domain=money'>money</a><a class='pill' href='/library?domain=power'>power</a><a class='pill' href='/library?domain=time'>time</a><a class='pill' href='/library?domain=food'>food</a><a class='pill' href='/library?domain=health'>health</a><a class='pill' href='/library?domain=cyber'>cyber</a><a class='pill' href='/library?domain=information'>information</a><a class='pill' href='/library?domain=ai-computation'>ai-computation</a><a class='pill' href='/library?domain=choke-points'>choke-points</a><a class='pill' href='/library?domain=pond-build'>pond-build</a><a class='pill' href='/library?domain=earth'>earth</a><a class='pill' href='/library?domain=materials'>materials</a><a class='pill' href='/library?domain=transport'>transport</a><a class='pill' href='/library?domain=law'>law</a></div>{% for it in items %}<div class='card'><b>{{it.get('title') or it.get('text') or it}}</b>{% if it.get('text') and it.get('title') %}<p class='sub'>{{it.get('text')}}</p>{% endif %}<p class='small'>{{it.get('domain','')}} {% if it.get('seal') %}• Seal {{it.get('seal')}}{% endif %}</p></div>{% else %}<div class='card'>Empty is honest — nothing here yet.</div>{% endfor %}<div class='card'><form method='post' action='/library/add'><select name='domain'><option value='energy'>energy</option><option value='water'>water</option><option value='money'>money</option><option value='power'>power</option><option value='time'>time</option><option value='food'>food</option><option value='health'>health</option><option value='cyber'>cyber</option><option value='information'>information</option><option value='ai-computation'>ai-computation</option><option value='choke-points'>choke-points</option><option value='pond-build'>pond-build</option><option value='earth'>earth</option><option value='materials'>materials</option><option value='transport'>transport</option><option value='law'>law</option></select><br><br><input name='title' placeholder='Title' required><br><br><textarea name='body' placeholder='Log it...'></textarea><br><br><input type='hidden' name='tab' value='library'><button>Add to library → Seals it</button></form></div><div class="footer">POND • Proof of Nature • Core read-only • Nothing edited, only sealed</div></div></body></html>

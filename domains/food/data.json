@@ -1,0 +1,20 @@
+{
+  "name": "food",
+  "title": "Food",
+  "world": {
+    "summary": "World state for food.",
+    "items": []
+  },
+  "library": {
+    "summary": "Sources for food.",
+    "sources": [],
+    "cases": []
+  },
+  "papers": {
+    "drafts": [],
+    "essays": [],
+    "cases": []
+  },
+  "state": "empty",
+  "cases": []
+}

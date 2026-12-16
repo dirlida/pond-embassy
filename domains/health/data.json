@@ -1,0 +1,20 @@
+{
+  "name": "health",
+  "title": "Health",
+  "world": {
+    "summary": "World state for health.",
+    "items": []
+  },
+  "library": {
+    "summary": "Sources for health.",
+    "sources": [],
+    "cases": []
+  },
+  "papers": {
+    "drafts": [],
+    "essays": [],
+    "cases": []
+  },
+  "state": "empty",
+  "cases": []
+}

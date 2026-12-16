@@ -1,0 +1,20 @@
+{
+  "name": "pond-build",
+  "title": "Pond Build",
+  "world": {
+    "summary": "World state for pond-build.",
+    "items": []
+  },
+  "library": {
+    "summary": "Sources for pond-build.",
+    "sources": [],
+    "cases": []
+  },
+  "papers": {
+    "drafts": [],
+    "essays": [],
+    "cases": []
+  },
+  "state": "empty",
+  "cases": []
+}

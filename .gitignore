@@ -1,1 +1,15 @@
-legacy/
+vault/
+archive/
+archive_v1/
+museum/
+ops/
+flutter_app/
+*.log
+*.bak
+*.bak2
+*.bak3
+*.apk
+*.db
+__pycache__/
+.pond-lock/
+pond_office.db

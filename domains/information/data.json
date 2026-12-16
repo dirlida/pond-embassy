@@ -1,0 +1,20 @@
+{
+  "name": "information",
+  "title": "Information",
+  "world": {
+    "summary": "World state for information.",
+    "items": []
+  },
+  "library": {
+    "summary": "Sources for information.",
+    "sources": [],
+    "cases": []
+  },
+  "papers": {
+    "drafts": [],
+    "essays": [],
+    "cases": []
+  },
+  "state": "empty",
+  "cases": []
+}

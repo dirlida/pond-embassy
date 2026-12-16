@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><title>{{case.title}} - POND</title><style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#EDEDED;font-family:Inter,system-ui,sans-serif}
+a{color:#fff;text-decoration:none}.wrap{max-width:720px;margin:0 auto;padding:14px}
+.top{display:flex;align-items:center;gap:12px}.sub{color:#888;font-size:13px}
+.card{border:1px solid #222;border-radius:14px;padding:14px;margin-top:12px;background:#0A0A0A}
+.pill{display:inline-block;border:1px solid #333;border-radius:999px;padding:4px 10px;font-size:12px;margin:2px;color:#AAA}
+.meta{color:#888;font-size:13px;line-height:1.7}.big{font-size:22px;line-height:1.3;margin:8px 0}
+.timeline{border-left:2px solid #222;margin-left:6px;padding-left:12px}.tl{margin:10px 0}.tl b{font-size:13px}.tl p{color:#AAA;font-size:13px;margin:2px 0}
+form input,form textarea,form select{width:100%;background:#111;border:1px solid #333;color:#fff;border-radius:10px;padding:10px;margin:6px 0}
+button{background:#fff;color:#000;border:0;border-radius:999px;padding:10px 16px;font-weight:700}
+</style></head><body><div class='wrap'>
+<div class='top'><a href="/v2">← Back</a><div><b>POND</b><div class='sub'>LIVE #{{seals}} • HEAD {{head[:12]}}</div></div></div>
+<div class='card'>
+<div><span class='pill'>{{domain}}</span> <span class='pill'>{{case.stage}}</span> <span class='pill'>{{case.status}}</span></div>
+<div class='big'>{{case.title}}</div>
+<p class='meta'>{{case.question}}</p>
+<p class='meta'>Labs: {{case.labs|join(', ') if case.labs else '—'}}<br>
+Importance: <b style='color:#fff'>{{case.importance}}/100</b> • Difficulty: {{case.difficulty}}/100<br>
+Proximity: {{case.proximity}} • Momentum: {{case.momentum}} • Last update: {{case.last_update}}</p>
+<p style='color:#FFB800;font-size:14px'>Still unsolved: {{case.still_unsolved}}</p>
+</div>
+<div class='card'><b>Timeline — where this case is at</b>
+<div class='timeline'>{% for ev in case.timeline %}<div class='tl'><b>{{ev.date}}</b><p>{{ev.event}}{% if ev.source %} — {{ev.source}}{% endif %}</p></div>{% else %}<p class='meta'>No updates yet. First update will appear here.</p>{% endfor %}</div>
+<form method='post' action='/api/office/case/{{case.id}}/update' onsubmit="return postUpdate(event)">
+<input name='event' placeholder='What moved? e.g. MIT published new result' required>
+<input name='source' placeholder='Source (optional)'>
+<button>Add update →</button></form>
+</div>
+<div class='card'><b>Related in {{domain}}</b>
+{% for r in related %}<p><a href="/case/{{r.id}}">→ {{r.title}} <span style='color:#888'>• {{r.stage}} • {{r.importance}}/100</span></a></p>{% else %}<p class='meta'>No other cases in this domain yet.</p>{% endfor %}</div>
+</div>
+<script>
+async function postUpdate(e){e.preventDefault();let f=e.target;let body={event:f.event.value,source:f.source.value};
+let r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(r.ok) location.reload();else alert('Failed');return false;}
+</script></body></html>

@@ -1,0 +1,21 @@
+{
+  "name": "earth",
+  "title": "Earth",
+  "desc": "Climate, forests, ice, soil, atmosphere, extinction",
+  "state": "empty",
+  "world": {
+    "summary": "",
+    "items": []
+  },
+  "library": {
+    "summary": "",
+    "sources": [],
+    "cases": []
+  },
+  "papers": {
+    "drafts": [],
+    "essays": [],
+    "cases": []
+  },
+  "cases": []
+}

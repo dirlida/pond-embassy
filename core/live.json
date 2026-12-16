@@ -1,7 +1,19 @@
 {
+<<<<<<< Updated upstream
   "HEAD": "60504c8e397c85d8f98d3058598c5f1c925e5fea901bf8884bcd4d220700f18e",
   "LIVE": 8663,
   "COUNT": 8663,
   "TS": "2026-12-16T18:59:20Z",
   "TEMP": "CI"
+=======
+  "HEAD": "03701240e57cc320a9aa32d8f883f73e2de0104714c41bcb9a1be75e7e38efb9",
+  "LIVE": 8663,
+  "COUNT": 8663,
+  "TS": "2026-12-16T18:41:38+00:00",
+  "TEMP": "34.4C",
+  "TEMP_SOURCE": "BATTERY",
+  "AIR_TEMP": 18.3,
+  "DRIFT": 0.05,
+  "INTERVAL": 600
+>>>>>>> Stashed changes
 }

@@ -117,7 +117,10 @@ def seal_pending():
         pend = json.loads(pend_p.read_text()) if pend_p.exists() else {"pending": []}
     except:
         pend = {"pending": []}
+    # pending format: support both {"pending": [...]} and {"stamps": [...]} (real pond format)
     items = pend.get("pending", []) if isinstance(pend, dict) else []
+    if not items and isinstance(pend, dict) and "stamps" in pend:
+        items = pend.get("stamps", [])
     if not items:
         return 0
     try:
@@ -153,7 +156,12 @@ def seal_pending():
     else:
         chain = lst
     chain_p.write_text(json.dumps(chain))
-    pend_p.write_text(json.dumps({"pending": []}))
+    # Clear pending, preserve format
+    if isinstance(pend, dict) and "stamps" in pend:
+        pend["stamps"] = []
+        pend_p.write_text(json.dumps(pend))
+    else:
+        pend_p.write_text(json.dumps({"pending": []}))
     try:
         live = json.loads(live_p.read_text()) if live_p.exists() else {}
         if lst:

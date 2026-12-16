@@ -176,7 +176,7 @@ document.getElementById('checkStatusBtn')?.addEventListener('click', async ()=>{
     const res = await fetch('https://raw.githubusercontent.com/dirlida/pond-embassy/main/core/chain.json?t='+Date.now());
     const chain = await res.json();
     const lst = chain.chain || chain;
-    const found = lst.find(x=>x.fingerprint===fp);
+    const found = lst.find(x=>x.fingerprint===fp || (Array.isArray(x.stamps) && x.stamps.includes(fp)) || (Array.isArray(x.stamps) && x.stamps.some(s=> (typeof s==='string' ? s : (s.fingerprint||s.hash||''))===fp)));
     if(found){ out.innerHTML = `Recorded in Chain - Sealed ${found.ts}`; }
     else { out.textContent='Not in chain yet - Pending or not recorded.'; }
   }catch(e){ out.textContent='Chain unavailable - try again later.'; }

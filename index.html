@@ -182,4 +182,11 @@ document.getElementById('checkStatusBtn')?.addEventListener('click', async ()=>{
     else { out.textContent='Not in chain yet - Pending or not recorded.'; }
   }catch(e){ out.textContent='Chain unavailable - try again later.'; }
 });
+
+function downloadProof(){
+  if(typeof lastHash === 'undefined' || !lastHash){alert('Create a fingerprint first');return;}
+  const data={pond:'v15',fingerprint:lastHash,type:window.lastType||'text',created:new Date().toISOString(),timestamp:new Date().toISOString(),manifest:window.lastManifest||[],note:'Verify: SHA-256(content) == fingerprint. Content not stored.',verify_url:location.origin+location.pathname+'?verify='+lastHash};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pond-stamp-'+lastHash.slice(0,12)+'.json';a.click();
+}
 </script></body></html>

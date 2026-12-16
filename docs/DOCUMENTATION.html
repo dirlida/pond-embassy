@@ -19,4 +19,11 @@
 <p><b>Files and Attachments:</b> Each file has its own fingerprint. Many files become one bundle fingerprint: SHA-256 of sorted leaf fingerprints. If one file changes, its leaf changes, bundle changes.</p>
 <p><b>What we do not store:</b> We do not store your content. We store only fingerprints. Keep your original file. A fingerprint cannot recreate content.</p>
 </section>
+
+<section id="chain-window">
+<h2>Chain Storage</h2>
+<p>The chain file on this site holds the most recent blocks (rolling window). The full history is in the GitHub history. The HEAD in live.json anchors the full history. To verify an old stamp, check its block in GitHub history or use the Stamp file which contains the fingerprint, sealed time, and HEAD at seal time.</p>
+<p><b>Automation:</b> GitHub Issues are the queue. A validator checks format, proof of work, and duplicates. Pond polls valid issues and adds them to pending. Only Pond seals pending into the chain. No human checks each request.</p>
+<p><b>Spam protection:</b> Chain recording requires a GitHub account. Max 10 requests per account per day. Proof of work is required. Invalid, duplicate, or spam requests are closed automatically.</p>
+</section>
 </body></html>

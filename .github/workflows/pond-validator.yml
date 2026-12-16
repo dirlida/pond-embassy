@@ -1,0 +1,34 @@
+name: POND Validator
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    if: contains(github.event.issue.body, 'POND Recording Request')
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate PoW
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const crypto = require('crypto');
+            const body = context.payload.issue.body || '';
+            const m = body.match(/([a-f0-9]{64})/);
+            const nm = body.match(/Proof of Work Nonce.*?(\d+)/s);
+            if (!m || !nm) {
+              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body: 'Invalid: missing fingerprint or nonce.'});
+              await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, state: 'closed'});
+              return;
+            }
+            const fp = m[1]; const nonce = nm[1];
+            const h = crypto.createHash('sha256').update(fp + nonce).digest('hex');
+            if (h.startsWith('00')) {
+              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body: `Valid: queued - PoW OK (${h.slice(0,12)}...) - Fingerprint ${fp}`});
+              await github.rest.issues.addLabels({owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, labels: ['recording-request']});
+            } else {
+              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body: `Invalid: PoW fail - SHA256(fp+nonce)=${h.slice(0,12)}... does not start with 00`});
+              await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, state: 'closed'});
+            }

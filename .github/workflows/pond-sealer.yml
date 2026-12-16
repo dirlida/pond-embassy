@@ -1,0 +1,41 @@
+name: POND Sealer
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+jobs:
+  seal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Poll GitHub Issues
+        run: python3 core/poll_github.py
+      - name: Seal
+        run: python3 core/seal_ci.py
+      - name: Commit chain
+        run: |
+          git config user.name "pond-sealer"
+          git config user.email "pond-sealer@pond.embassy"
+          git add core/chain.json core/live.json core/pending.json core/last_seal.json || true
+          git diff --cached --quiet || git commit -m "Auto-seal via GitHub Actions"
+          git push origin main || echo "Nothing to push or push failed"
+      - name: Close sealed issues
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('core/last_seal.json')) { console.log('No seal this run'); return; }
+            const seal = JSON.parse(fs.readFileSync('core/last_seal.json','utf8'));
+            const issues = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 20});
+            for (const iss of issues.data) {
+              const body = (iss.body||'') + ' ' + (iss.title||'');
+              for (const fp of seal.stamps) {
+                if (body.includes(fp)) {
+                  await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: iss.number, body: `Sealed in #${seal.n} - HEAD ${seal.head} - Verify in Embassy: https://pond-embassy.pages.dev/ - Fingerprint ${fp}`});
+                  await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo, issue_number: iss.number, state: 'closed'});
+                }
+              }
+            }

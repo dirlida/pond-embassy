@@ -89384,5 +89384,47 @@
     "hash": "e27bdff8d900e141f303675be9ba5178b87c3ce2e21a2cfb3273d218c7f9c4a2",
     "HEAD": "e27bdff8d900e141f303675be9ba5178b87c3ce2e21a2cfb3273d218c7f9c4a2",
     "INTERVAL": 600
+  },
+  {
+    "n": 8656,
+    "v": 15,
+    "ts": "2026-12-16T17:40:47+00:00",
+    "wall_ts": 1797442844,
+    "mono_sec": 469785.547,
+    "boot_id": "de6d353d-6af8-4e8f-8909-55913a1f8423",
+    "temp": 38.0,
+    "temp_source": "BATTERY",
+    "air_temp": 19.2,
+    "drift": 0.05,
+    "stamps": [],
+    "opens": "2026-12-16T17:30:39Z",
+    "closes": "2026-12-16T17:40:44Z",
+    "prev": "e27bdff8d900e141f303675be9ba5178b87c3ce2e21a2cfb3273d218c7f9c4a2",
+    "packet": "pond-kernel-32k|v15|n=8656|wall=1797442844|mono=469785.547|boot=de6d353d-6af8-4e8f-8909-55913a1f8423|temp=38.0|drift=0.05|prev=e27bdff8d900e141f303675be9ba5178b87c3ce2e21a2cfb3273d218c7f9c4a2|opens=2026-12-16T17:30:39Z|closes=2026-12-16T17:40:44Z|stamps=[]",
+    "hash": "6e535b0ca36349514b11e73bd93ff8cfa94362ce23c60e5bba7afaa8d61f839b",
+    "HEAD": "6e535b0ca36349514b11e73bd93ff8cfa94362ce23c60e5bba7afaa8d61f839b",
+    "INTERVAL": 600
+  },
+  {
+    "n": 8657,
+    "v": 15,
+    "ts": "2026-12-16T17:50:52+00:00",
+    "wall_ts": 1797443447,
+    "mono_sec": 470389.17,
+    "boot_id": "de6d353d-6af8-4e8f-8909-55913a1f8423",
+    "temp": 37.2,
+    "temp_source": "BATTERY",
+    "air_temp": 18.8,
+    "drift": 0.05,
+    "stamps": [
+      "9a15745c46061a5c067639e52034c38cd39a9f4af957b72dbe3d6c4c28b38fae"
+    ],
+    "opens": "2026-12-16T17:40:44Z",
+    "closes": "2026-12-16T17:50:47Z",
+    "prev": "6e535b0ca36349514b11e73bd93ff8cfa94362ce23c60e5bba7afaa8d61f839b",
+    "packet": "pond-kernel-32k|v15|n=8657|wall=1797443447|mono=470389.170|boot=de6d353d-6af8-4e8f-8909-55913a1f8423|temp=37.2|drift=0.05|prev=6e535b0ca36349514b11e73bd93ff8cfa94362ce23c60e5bba7afaa8d61f839b|opens=2026-12-16T17:40:44Z|closes=2026-12-16T17:50:47Z|stamps=[\"9a15745c46061a5c067639e52034c38cd39a9f4af957b72dbe3d6c4c28b38fae\"]",
+    "hash": "77eba0ebd2e3c8302e456cd0b825727cac347384f02716609213a75960a8940b",
+    "HEAD": "77eba0ebd2e3c8302e456cd0b825727cac347384f02716609213a75960a8940b",
+    "INTERVAL": 600
   }
 ]

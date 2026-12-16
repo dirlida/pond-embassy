@@ -1,11 +1,11 @@
 {
-  "HEAD": "f6ee27f22f948dad25063a2de5783a14e3b855efe5bc7ca42cf588fdbaa6e1a0",
-  "LIVE": 8649,
-  "COUNT": 8649,
-  "TS": "2026-12-16T16:30:10+00:00",
-  "TEMP": "38.7C",
+  "HEAD": "e27bdff8d900e141f303675be9ba5178b87c3ce2e21a2cfb3273d218c7f9c4a2",
+  "LIVE": 8655,
+  "COUNT": 8655,
+  "TS": "2026-12-16T17:30:43+00:00",
+  "TEMP": "40.0C",
   "TEMP_SOURCE": "BATTERY",
-  "AIR_TEMP": 20.7,
+  "AIR_TEMP": 19.2,
   "DRIFT": 0.05,
   "INTERVAL": 600
 }

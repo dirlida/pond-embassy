@@ -27,7 +27,9 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            if (!fs.existsSync('core/last_seal.json')) { console.log('No seal this run'); return; }
+            const { execSync } = require('child_process');
+            const changed = execSync('git status --porcelain core/last_seal.json').toString().trim();
+            if (!fs.existsSync('core/last_seal.json') || !changed) { console.log('No new seal this run - skip closer'); return; }
             const seal = JSON.parse(fs.readFileSync('core/last_seal.json','utf8'));
             const issues = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: 'open', per_page: 20});
             for (const iss of issues.data) {

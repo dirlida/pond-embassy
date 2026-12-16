@@ -21,7 +21,7 @@ try:
     cg = get("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true")
     for sym, key in [("BTC","bitcoin"),("ETH","ethereum")]:
         p = cg[key]["usd"]; c = cg[key]["usd_24h_change"]
-        mood = "crashing" if c < -3 else "sliding" if c < 0 else "climbing" if c > 1 else "flat"
+        mood = "declining" if c < -3 else "declining" if c < 0 else "rising" if c > 1 else "flat"
         items.append({"symbol":sym,"price":f"{p:,.2f}" if p<10000 else f"{p:,.0f}","change":f"{c:+.2f}%","mood":mood})
 except Exception as e:
     print("coingecko fail", e)
@@ -48,7 +48,7 @@ for sym, label, fmt in [
 ]:
     try:
         p, c = yahoo(sym)
-        mood = "spiking" if c>2 else "climbing" if c>0.5 else "sliding" if c<-0.5 else "crashing" if c<-3 else "flat"
+        mood = "rising" if c>2 else "rising" if c>0.5 else "declining" if c<-0.5 else "declining" if c<-3 else "flat"
         price_s = fmt.format(p) if sym=="^TNX" else fmt.format(p)
         items.append({"symbol":label,"price":price_s,"change":f"{c:+.2f}%","mood":mood})
     except Exception as e:
@@ -58,7 +58,7 @@ out = {"finance":{
     "updated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
     "items": items,
     "headlines": [
-        "Live pull - CoinGecko + exchangerate-api + Yahoo. No more Nov 14 fossil.",
+        "Live pull - CoinGecko + exchangerate-api + Yahoo. Updated from live sources.",
         "Check POND /api/finance - updated timestamp should be today.",
     ]
 }}

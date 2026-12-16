@@ -1,18 +1,18 @@
 {
   "finance": {
-    "updated": "2026-12-16 14:29 UTC",
+    "updated": "2026-12-16 15:50 UTC",
     "items": [
       {
         "symbol": "BTC",
-        "price": "43,336",
-        "change": "-4.05%",
-        "mood": "crashing"
+        "price": "42,829",
+        "change": "-5.02%",
+        "mood": "declining"
       },
       {
         "symbol": "ETH",
-        "price": "1,344.55",
-        "change": "-3.15%",
-        "mood": "crashing"
+        "price": "1,318.83",
+        "change": "-4.78%",
+        "mood": "declining"
       },
       {
         "symbol": "USD/MAD",
@@ -28,49 +28,49 @@
       },
       {
         "symbol": "S&P 500",
-        "price": "6,893.46",
-        "change": "-2.44%",
-        "mood": "sliding"
+        "price": "6,913.52",
+        "change": "-1.02%",
+        "mood": "declining"
       },
       {
         "symbol": "NASDAQ",
-        "price": "23,106.43",
-        "change": "-2.04%",
-        "mood": "sliding"
+        "price": "23,207.85",
+        "change": "-0.43%",
+        "mood": "flat"
       },
       {
         "symbol": "GOLD",
-        "price": "3,658.10",
-        "change": "-2.14%",
-        "mood": "sliding"
+        "price": "3,647.30",
+        "change": "-2.43%",
+        "mood": "declining"
       },
       {
         "symbol": "WTI",
-        "price": "77.96",
-        "change": "+2.47%",
-        "mood": "spiking"
+        "price": "77.86",
+        "change": "+2.34%",
+        "mood": "rising"
       },
       {
         "symbol": "DXY",
-        "price": "106.33",
-        "change": "+0.58%",
-        "mood": "climbing"
+        "price": "106.40",
+        "change": "+0.64%",
+        "mood": "rising"
       },
       {
         "symbol": "VIX",
-        "price": "24.52",
-        "change": "-3.46%",
-        "mood": "sliding"
+        "price": "24.97",
+        "change": "-1.69%",
+        "mood": "declining"
       },
       {
         "symbol": "US 10Y",
         "price": "4.87%",
-        "change": "+0.70%",
-        "mood": "climbing"
+        "change": "+0.58%",
+        "mood": "rising"
       }
     ],
     "headlines": [
-      "Live pull - CoinGecko + exchangerate-api + Yahoo. No more Nov 14 fossil.",
+      "Live pull - CoinGecko + exchangerate-api + Yahoo. Updated from live sources.",
       "Check POND /api/finance - updated timestamp should be today."
     ]
   }

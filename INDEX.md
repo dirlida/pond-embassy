@@ -1,10 +1,22 @@
-# POND INDEX - Map - 2026-12-16 Biougra, Seal 8624
-- core/ = ENGINE, running, chain.json 3891-8624, verify ALL PASS
-- world/ = TRUTH, 11 branches
-- library/ = STUDY, pond-build + world-study
-- papers/ = THINKING, drafts before truth
-- legal/ = LAW, binds us
-- state/CURRENT.md = WHERE WE ARE, resume point
-- infra/ = HOW WE WORK, decisions, glossary, daily check
-- ROADMAP_AFTER_10K.md = where we go
-- vault/ archive/ museum/ = LOCAL ONLY, not on GitHub. Proof vault, never delete locally.
+# POND — Index
+
+## Embassy
+- `index.html` — Embassy facade, verification, and recording
+- `verify.html` — Standalone verification page
+
+## Verification
+- `core/chain.json` — Verified history
+- `core/live.json` — Current status
+- `core/verify_v15.py` — Independent verification
+
+## Lanes
+- `lanes/README.md` — Create a personal lane
+- `lanes/INDEX.md` — Linked lanes
+- `lanes/guest/README.md` — One-time proofs
+
+## Legal
+- `legal/TERMS.md` — Terms
+- `legal/PRIVACY.md` — Privacy
+
+## Documentation
+- `docs/OPENING.md` — What is live

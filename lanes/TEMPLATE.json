@@ -1,0 +1,8 @@
+{
+  "username": "your-github-username",
+  "status": "Describe your current work in one line",
+  "proof": "SHA-256 fingerprint of your record",
+  "prev_hash": "Previous fingerprint, or 0000 for the first record",
+  "hash": "SHA-256 of username + status + proof + prev_hash",
+  "timestamp": "2026-12-16T15:30:00Z"
+}

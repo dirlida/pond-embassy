@@ -1,0 +1,54 @@
+name: Recording Request
+description: Request recording of a fingerprint in the Pond chain. Fingerprint only, no content.
+title: "Recording Request: "
+labels: ["recording-request", "pending-review"]
+body:
+    - type: markdown
+    attributes:
+      value: "## Recording Request\nFingerprint only. No content is included. Chain recording requires a GitHub account to prevent spam. Creating a fingerprint does not."
+    - type: input
+    id: fingerprint
+    attributes:
+      label: Fingerprint
+      description: 64 lowercase hex characters, SHA-256 of your content.
+      placeholder: "4c92a0990346b03ff73cf0227d8215b3ae9684d8c785e7c0d4f8243c09350d9e"
+    validations:
+      required: true
+    - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options: ["text", "file", "bundle"]
+    validations:
+      required: true
+    - type: input
+    id: created
+    attributes:
+      label: Created (UTC, device time)
+      description: ISO-8601, e.g. 2026-12-16T17:00:00Z
+      placeholder: "2026-12-16T17:00:00Z"
+    validations:
+      required: true
+    - type: input
+    id: pow_nonce
+    attributes:
+      label: Proof of Work Nonce
+      description: Nonce where SHA-256(fingerprint + nonce) starts with 00. Browser finds this automatically.
+      placeholder: "12345"
+    validations:
+      required: true
+    - type: textarea
+    id: manifest
+    attributes:
+      label: File Manifest (for file / bundle only, optional)
+      description: One line per file: filename, size bytes, leaf fingerprint. No content, no links.
+      placeholder: "contract.pdf, 142311, 9c21..."
+    validations:
+      required: false
+    - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+                - label: I confirm only the fingerprint is submitted. No content is included.
+          required: true

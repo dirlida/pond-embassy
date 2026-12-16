@@ -106,3 +106,64 @@ def seal():
 
 if __name__ == "__main__":
     seal()
+
+# --- GATE 6: Seal pending -> chain, append-only, re-validate ---
+def seal_pending():
+    import json, pathlib, hashlib, time, re
+    pend_p = pathlib.Path('core/pending.json')
+    chain_p = pathlib.Path('core/chain.json')
+    live_p = pathlib.Path('core/live.json')
+    try:
+        pend = json.loads(pend_p.read_text()) if pend_p.exists() else {"pending": []}
+    except:
+        pend = {"pending": []}
+    items = pend.get("pending", []) if isinstance(pend, dict) else []
+    if not items:
+        return 0
+    try:
+        chain = json.loads(chain_p.read_text())
+    except:
+        chain = {"chain": []}
+    lst = chain.get("chain", []) if isinstance(chain, dict) else chain
+    prev = lst[-1].get("hash","") if lst and isinstance(lst[-1], dict) else ""
+    sealed = 0
+    for it in items:
+        fp = str(it.get("fingerprint","")).lower().strip()
+        if not re.fullmatch(r"[a-f0-9]{64}", fp):
+            print(f"SKIP invalid fp {fp[:12]}")
+            continue
+        if any(fp in str(x) for x in lst):
+            print(f"SKIP duplicate {fp[:12]}")
+            continue
+        nonce = str(it.get("pow_nonce",""))
+        if nonce:
+            h = hashlib.sha256((fp + nonce).encode()).hexdigest()
+            if not h.startswith("00"):
+                print(f"SKIP pow fail {fp[:12]}")
+                continue
+        ts = it.get("ts", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+        entry = {"fingerprint": fp, "type": it.get("type","text"), "ts": ts, "prev": prev, "source": "github-issue"}
+        h = hashlib.sha256((prev + fp + ts).encode()).hexdigest()
+        entry["hash"] = h
+        lst.append(entry)
+        prev = h
+        sealed += 1
+    if isinstance(chain, dict):
+        chain["chain"] = lst
+    else:
+        chain = lst
+    chain_p.write_text(json.dumps(chain))
+    pend_p.write_text(json.dumps({"pending": []}))
+    try:
+        live = json.loads(live_p.read_text()) if live_p.exists() else {}
+        if lst:
+            live["HEAD"] = lst[-1].get("hash","")
+            live["COUNT"] = len(lst)
+            live["TS"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            live["PENDING_COUNT"] = 0
+            live["LAST_SEAL"] = live["TS"]
+        live_p.write_text(json.dumps(live, indent=2))
+    except Exception as e:
+        print("live fail", e)
+    print(f"Sealed {sealed} into chain, HEAD={prev[:12]}")
+    return sealed

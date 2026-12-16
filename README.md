@@ -5,8 +5,10 @@ Proof, not promises. Alliance, not merge.
 POND provides verifiable proof that work existed on a specific date, without requiring trust in a central authority. Verification is independent: anyone can recompute the fingerprint and compare it to the public chain.
 
 ## Current Status
-- Seal: 8645
-- Head: 594c8daa5a2c86b7d3007666501c5c5cbd919de7dbc0d7c5d305823663ce4819
+- Opening seal: 8645 — 2026-12-16T15:49:49Z
+- Current seal: See core/live.json (updates every 600s)
+- Opening head: 594c8daa5a2c86b7d3007666501c5c5cbd919de7dbc0d7c5d305823663ce4819
+- Current head: See core/live.json
 - Updated: 2026-12-16T15:29:39Z
 - Next milestone: 10000
 

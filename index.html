@@ -210,13 +210,11 @@ document.getElementById('shareLink')?.addEventListener('click', ()=>{
     const el = document.getElementById('liveStatus');
     if(el){
       const ts = live.TS || live.LAST_SEAL || '';
-                  const head = live.HEAD || live.head || '';
+                  const head = live.HEAD || live.head || ''; const count = live.COUNT || live.LIVE || ''; const pending = live.PENDING_COUNT || 0;
                   const sealEl = document.getElementById('seal');
                   if(sealEl && count) sealEl.textContent = 'Seal #' + count;
                   const headEl = document.getElementById('head');
                   if(headEl && head) headEl.textContent = 'Head ' + head.slice(0,8) + '…';
-      const count = live.COUNT || live.LIVE || '';
-      const pending = live.PENDING_COUNT || 0;
       el.textContent = `Chain: ${count} sealed - Last seal ${ts} - Pending ${pending}`;
     }
   }catch(e){
